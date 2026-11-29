@@ -77,19 +77,10 @@
     return 1;
   };
   const persist=()=>{clearAcCache();try{L.sp_st=JSON.stringify({cur:K.cur,u:K.u,grid:K.grid,df:K.df});idb('kv','readwrite',s=>s.put(K.db,'mat'))}catch{}};
-  const dedupMut=q=>{
-    const m=new Map();
-    for(const x of q){
-      const k=`${x.tn}\x1f${S(x.r?.[0],1)}`,p=m.get(k);
-      if(!p){m.set(k,{...x,r:x.r.slice()});continue}
-      if(x.y===0){p.y===2?m.delete(k):(p.y=0,p.r=x.r.slice())}
-      else if(p.y!==0){p.y=x.y;p.r=x.r.slice()}
-    }
-    return[...m.values()];
-  };
+  const dedupMut=q=>{const m=new Map();for(const x of q){const k=`${x.tn}\x1f${S(x.r?.[0],1)}`,p=m.get(k);if(!p)m.set(k,{...x,r:x.r.slice()});else if(x.y===0&&p.y===2)m.delete(k);else{p.y=x.y;p.r=x.r.slice()}}return[...m.values()]};
   async function req(p={}){
     p.u=L.u||K.u||'admin';
-    for(const[u,ct]of[[API.d1,'application/json'],[p.a!=='sync_gas'?API.gas:'','text/plain;charset=utf-8']]){
+    for(const[u,ct]of[[API.d1,'application/json'],[API.gas,'text/plain;charset=utf-8']]){
       if(!u)continue;
       try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':ct},body:JSON.stringify(p),signal:AbortSignal.timeout?.(15e3)});const j=await r.json();if(j?.ok)return j}catch{}
     }
@@ -109,8 +100,7 @@
         await idb('mut','readwrite',s=>{q.forEach(x=>s.delete(x.i))});
         q=await idb('mut','readonly',s=>s.getAll(),[]);
       }
-      let m=force?await req({a:'sync_gas',tn:SHS,cols:COLS,gasUrl:API.gas}):null;
-      if(!m?.v)m=await req({a:'manifest',tn:SHS,cols:COLS});
+      const m=await req({a:'manifest',tn:SHS,cols:COLS});
       if(!m?.v)throw 0;
       const pull=SHS.map((_,i)=>force||(m.v[i]&&m.v[i]!==ver[i])?{t:i}:null).filter(Boolean);
       if(pull.length&&!q.length){
@@ -158,8 +148,7 @@
     p.insertAdjacentHTML('beforeend',`<select data-a="enum"><option value="" disabled selected>⋯ lainnya</option><option value="${esc(b3.dataset.a)}" ${m3}>${esc(b3.textContent)}</option><option value="${esc(a)}" ${ex}>${esc(txt)}</option></select>`);
   };
   const inpBox=(tag,attrs,val='')=>`<div><${tag} ${attrs}>${tag==='textarea'?val:''}</${tag}><div></div></div>`;
-  const readForm=cs=>{const row=new Array(cs.length).fill('');QA('[data-col]').forEach(i=>{const j=cs.indexOf(i.dataset.col);if(j!==-1)row[j]=S(i.value)});return row};
-  const hint=(inp,txt)=>{if(!inp)return;const c=inp.dataset.col||'',v=S(inp.value),b=inp.nextElementSibling;if(b?.tagName==='DIV')txt!==undefined?b.textContent=txt:c!=='nik'&&(b.innerHTML=v&&(PIC_RE.test(c)||IMG_RE.test(v))?`<img src="${esc(v)}" width="160" onerror="this.remove()">`:'')};
+  const hint=(inp,txt)=>{if(!inp)return;const c=inp.dataset.col||'',v=S(inp.value),b=inp.nextElementSibling;if(b?.tagName==='DIV')txt!==undefined?b.textContent=txt:c!=='nik'&&(b.innerHTML=IMG_RE.test(v)?`<img src="${esc(v)}" width="160" onerror="this.remove()">`:'')};
 
   const stopScan=()=>{clearInterval(scTmr);scTmr=null;scStr?.getTracks().forEach(t=>t.stop());scStr=null;D.sv.srcObject=null;D.sb.hidden=1};
   const startScan=()=>{
@@ -204,7 +193,14 @@
       else{sah++;const id=S(cv(s,'suara','idcalon'),1);if(vm.has(id))vm.set(id,vm.get(id)+1)}
     });
     let tpsIn=evTps.size;
-    (K.db.rekap_tps||[]).forEach(rk=>{const tc=cv(rk,'rekap_tps','tps');if(visRow(rk,'rekap_tps')&&okLoc(tc,cv(rk,'rekap_tps','dusun'))&&!evTps.has(S(tc,1))){tpsIn++;sah+=N(cv(rk,'rekap_tps','suara_sah'));batal+=N(cv(rk,'rekap_tps','suara_tidak_sah'))}});
+    (K.db.rekap_tps||[]).forEach(rk=>{
+      const tc=cv(rk,'rekap_tps','tps'),tk=S(tc,1);
+      if(visRow(rk,'rekap_tps')&&okLoc(tc,cv(rk,'rekap_tps','dusun'))&&!evTps.has(tk)){
+        tpsIn++;evTps.add(tk);
+        sah+=N(cv(rk,'rekap_tps','suara_sah'));
+        batal+=N(cv(rk,'rekap_tps','suara_tidak_sah'));
+      }
+    });
     (K.db.anggaran||[]).forEach(a=>{km+=N(cv(a,'anggaran','masuk'));kk+=N(cv(a,'anggaran','keluar'))});
     const tot=sah+batal,part=dpt?((Math.max(sdh,tot)/dpt)*100).toFixed(1):'0.0',golputPct=tot?((batal/tot)*100).toFixed(1):'0.0',totTps=(K.db.tps||[]).filter(t=>okLoc(cv(t,'tps','kode_tps'),cv(t,'tps','dusun'))).length;
     return{dpt,sdh,blm,dis,calon,vm,sah,batal,tot,part,golputPct,tpsIn,totTps,saldo:km-kk};
@@ -235,7 +231,7 @@
   const masukBilik=u=>{
     K.db.users=K.db.users||[];
     let idx=K.db.users.findIndex(r=>S(r[0],1)===S(u,1)||S(cv(r,'users','nik'),1)===S(u,1));
-    if(idx===-1){const r=new Array(COLS.users.length).fill('');r[0]=u;r[2]='pemilih';r[10]='TPS-01';r[12]='belum';K.db.users.push(r);save(r,'users',2);persist();idx=K.db.users.length-1}
+    if(idx===-1){const r=new Array(COLS.users.length).fill('');r[0]=u;r[ci('users','role')]='pemilih';r[ci('users','tps')]='TPS-01';r[ci('users','status_pilih')]='belum';K.db.users.push(r);save(r,'users',2);persist();idx=K.db.users.length-1}
     const row=K.db.users[idx];
     if(S(cv(row,'users','status_pilih'),1)==='sudah')return showBukti(row);
     K.bilikIdx=idx;go('bilik');
@@ -406,7 +402,9 @@
     bukti:()=>showBukti(K.db.users[K.idx]),
     dup:()=>{
       if(!(K.idx>=0)||!can('add',K.cur))return;
-      const row=readForm(COLS[K.cur]);row[0]=gid();
+      const cs=COLS[K.cur],row=K.db[K.cur][K.idx].slice();
+      QA('[data-col]',D.fb).forEach(i=>{const j=cs.indexOf(i.dataset.col);if(j!==-1)row[j]=S(i.value)});
+      row[0]=gid();
       if(K.cur==='users'){const nk=ci('users','nik');if(nk!==-1)row[nk]=''}
       (K.db[K.cur]=K.db[K.cur]||[]).push(row);save(row,K.cur,2);persist();
       go('form',K.db[K.cur].length-1);msg('Data diduplikasi');
@@ -421,12 +419,14 @@
       persist();role()==='pemilih'?showBukti(ur):(go('dash'),msg('Suara tercatat!'));
     },
     save:()=>{
-      const cs=COLS[K.cur],base=(K.idx>=0&&K.db[K.cur][K.idx])?K.db[K.cur][K.idx].slice():new Array(cs.length).fill('');
-      const row=readForm(cs).map((v,i)=>v||base[i]||'');
+      const cs=COLS[K.cur],old=K.idx>=0?K.db[K.cur][K.idx]:null;
+      const row=old?old.slice():new Array(cs.length).fill('');
+      QA('[data-col]',D.fb).forEach(i=>{const j=cs.indexOf(i.dataset.col);if(j!==-1)row[j]=S(i.value)});
       if(!row[0])row[0]=gid();
+      if(old&&S(old[0],1)!==S(row[0],1))return msg('ID tidak boleh diubah saat edit');
       const err=validRow(row,K.cur);if(err)return msg(err);
-      if((K.db[K.cur]||[]).some((r,i)=>i!==K.idx&&S(r[0],1)===S(row[0],1)))return msg('ID sudah terdaftar');
-      if(K.cur==='users'){const nk=cv(row,'users','nik');if(nk&&(K.db.users||[]).some((r,i)=>i!==K.idx&&S(cv(r,'users','nik'),1)===S(nk,1)))return msg('NIK sudah terdaftar!')}
+      if((K.db[K.cur]=K.db[K.cur]||[]).some((r,i)=>i!==K.idx&&S(r[0],1)===S(row[0],1)))return msg('ID sudah terdaftar');
+      if(K.cur==='users'){const nk=cv(row,'users','nik');if(nk&&K.db.users.some((r,i)=>i!==K.idx&&S(cv(r,'users','nik'),1)===S(nk,1)))return msg('NIK sudah terdaftar!')}
       K.idx===-1?(K.db[K.cur].push(row),save(row,K.cur,2)):(K.db[K.cur][K.idx]=row,save(row,K.cur,1));
       persist();go('list');msg('Data tersimpan');
     },
