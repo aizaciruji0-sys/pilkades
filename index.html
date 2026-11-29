@@ -25,7 +25,7 @@
   <input id="fc" type="file" accept="image/*" hidden><input id="fi" type="file" accept=".tsv,.txt,.csv" hidden>
   <script>
   'use strict';
-  const API={d1:'https://pilkades.aizaciruji0.workers.dev',gas:'https://script.google.com/macros/s/AKfycbwMgNHMVHV69CBnSh68cmjUiw7gKplrfbP0EBz0QbbLAgB6n2WeBi1Lrw_Q-D5MTd7SfA/exec',dukcapil:''},DESA={nama:'PANITIA PILKADES CILILITAN',kec:'Kec. Picung, Kab. Pandeglang, Prov. Banten',ketua:'H. Ahmad Fauzi, S.Pd',footer:'Sah & Rahasia - Dokumen Resmi Panitia'};
+  const API={d1:'https://pilkades.aizaciruji0.workers.dev',gas:'https://script.google.com/macros/s/AKfycbwQKN0u17Ve4wpryNDOgIwwKEHSgApEMIGrC_C6T4TheIr4ZWYFMjCftO5zp7HvMFOixw/exec',dukcapil:''},DESA={nama:'PANITIA PILKADES CILILITAN',kec:'Kec. Picung, Kab. Pandeglang, Prov. Banten',ketua:'H. Ahmad Fauzi, S.Pd',footer:'Sah & Rahasia - Dokumen Resmi Panitia'};
   const DB_DEF={
     calon:['nourut,nama,pendidikan,status','idcalon,nourut,nama,panggilan,nik,pendidikan,pekerjaan,visi_misi,foto,status'],
     users:['nama,nik,role,tps,status_pilih','user,password,role,nik,kk,nama,jk,umur,dusun,rt_rw,tps,disabilitas,status_pilih,jam_hadir,petugas,foto_verif'],
@@ -272,6 +272,7 @@
     };
 
     if(m==='menu'){
+      addBtn('test-koneksi','Tes Koneksi');
       addBtn('back','< Kembali');
       addBtn('theme',L.theme==='dark'?'Terang':'Gelap');
       addBtn('demo','Simulasi');addBtn('reset','Reset DB');addBtn('logout','Keluar');
@@ -366,6 +367,12 @@
   const act={
     closemsg:()=>{K.conf=null;msg();render()},grid:()=>{K.grid=K.grid?0:1;persist();render()},dir:()=>{K.dir=-K.dir;K.page=1;render()},more:()=>{K.page++;render()},
     refresh:()=>{syn(1);render()},scan:startScan,'stop-scan':stopScan,print:()=>print(),'cancel-vote':()=>act.closemsg(),
+    'test-koneksi':async()=>{
+      msg('Menguji koneksi...');
+      const probe=async(u,ct,label)=>{if(!u)return`${label}=kosong`;const t=Date.now();try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':ct},body:'{"a":"manifest","tn":["users"]}',signal:AbortSignal.timeout?.(8e3)}),j=await r.json();return`${label}=${j?.ok?'OK':'GAGAL'} ${Date.now()-t}ms${j?.err?' ('+j.err+')':''}`}catch(e){return`${label}=ERROR ${Date.now()-t}ms (${e?.name||e})`}};
+      const[d,g]=await Promise.all([probe(API.d1,'application/json','D1'),probe(API.gas,'text/plain;charset=utf-8','GAS')]);
+      msg(`${d} • ${g}`);
+    },
     logout:()=>{stopScan();K.u=L.u='';K.slice='';K.bilikIdx=null;regMode=0;persist();render()},
     file:b=>{b.dataset.cam?D.fc.setAttribute('capture','environment'):D.fc.removeAttribute('capture');D.fc.click()},
     'df-clr':()=>{K.df={tps:'',dusun:''};persist();render()},
