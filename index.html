@@ -25,7 +25,7 @@
   <input id="fc" type="file" accept="image/*" hidden><input id="fi" type="file" accept=".tsv,.txt,.csv" hidden>
   <script>
   'use strict';
-  const API={d1:'https://pilkades.aizaciruji0.workers.dev',gas:'https://script.google.com/macros/s/AKfycbwQKN0u17Ve4wpryNDOgIwwKEHSgApEMIGrC_C6T4TheIr4ZWYFMjCftO5zp7HvMFOixw/exec',dukcapil:''},DESA={nama:'PANITIA PILKADES CILILITAN',kec:'Kec. Picung, Kab. Pandeglang, Prov. Banten',ketua:'H. Ahmad Fauzi, S.Pd',footer:'Sah & Rahasia - Dokumen Resmi Panitia'};
+  const API={d1:'https://pilkades.aizaciruji0.workers.dev',gas:'https://script.google.com/macros/s/AKfycbwMgNHMVHV69CBnSh68cmjUiw7gKplrfbP0EBz0QbbLAgB6n2WeBi1Lrw_Q-D5MTd7SfA/exec',dukcapil:''},DESA={nama:'PANITIA PILKADES CILILITAN',kec:'Kec. Picung, Kab. Pandeglang, Prov. Banten',ketua:'H. Ahmad Fauzi, S.Pd',footer:'Sah & Rahasia - Dokumen Resmi Panitia'};
   const DB_DEF={
     calon:['nourut,nama,pendidikan,status','idcalon,nourut,nama,panggilan,nik,pendidikan,pekerjaan,visi_misi,foto,status'],
     users:['nama,nik,role,tps,status_pilih','user,password,role,nik,kk,nama,jk,umur,dusun,rt_rw,tps,disabilitas,status_pilih,jam_hadir,petugas,foto_verif'],
@@ -44,6 +44,7 @@
   const D={h:$('h'),q:$('q'),msg:$('msg'),tl:$('tools'),sb:$('sb'),sv:$('sv'),fc:$('fc'),fi:$('fi'),sh:$('sh-sel'),st:$('st-sel'),act:$('act-sel'),fb:$('box-form'),db:$('box-dash'),bb:$('bb'),ls:$('list'),ft:$('ft'),bnft:$('bn-ft'),tp:$('tape'),bn:$('box-nota')};
   const K={u:L.u||'',cur:'users',v:'dash',idx:null,page:1,sort:0,dir:1,grid:0,conf:null,raw:'',slice:'',bilikIdx:null,df:{tps:'',dusun:''},db:{}};
   SHS.forEach(s=>{VIS[s]=DB_DEF[s][0].split(',');COLS[s]=DB_DEF[s][1].split(',');K.db[s]=[]});
+  const CASCADE=Object.fromEntries(['tps','calon'].map(p=>[p,SHS.filter(s=>s!==p&&s!=='users'&&s!=='suara').flatMap(s=>COLS[s].map((c,i)=>((p==='tps'&&c==='tps')||(p==='calon'&&c==='idcalon'))?[s,i]:null)).filter(Boolean)]));
   let db=null,syncing=0,needSync=0,stmr=null,scStr=null,scTmr=null,seq=0,regMode=0,closingNota=0,_dl=$('_ac'),_k='',_full=0,_sig='';
   const _ac=new Map(),clearAcCache=()=>(_ac.clear(),_dl&&(_dl.textContent=''),_k='',_full=0);
   const resolveRef=col=>col==='idcalon'?'calon':(col==='tps'||col==='dusun')?'tps':col==='role'?'roles':'';
@@ -62,25 +63,17 @@
 
   const idb=(st,m,fn,fb=null)=>new Promise(res=>{if(!db)return res(fb);try{const tx=db.transaction(st,m),r=fn(tx.objectStore(st));if(!r){tx.oncomplete=()=>res(1);tx.onerror=()=>res(fb);return}r.onsuccess=()=>res(r.result??fb);r.onerror=()=>res(fb)}catch{res(fb)}});
   const save=(r,tn=K.cur,y=2)=>{idb('mut','readwrite',s=>s.put({i:`${Date.now().toString(36).padStart(9,'0')}_${(++seq).toString(36).padStart(5,'0')}`,tn,y,r:r.slice()}));clearTimeout(stmr);stmr=setTimeout(()=>syn(),150)};
-  const CASCADE={tps:[['rekap_tps','tps'],['saksi','tps'],['logistik','tps'],['pengaduan','tps']],calon:[['saksi','idcalon']]};
-  const delRow=(sh,r)=>{
-    if(!r)return 0;
-    K.db[sh]=(K.db[sh]||[]).filter(x=>x!==r);
-    save(r,sh,0);
-    const id=S(r[0],1),code=sh==='tps'?S(cv(r,'tps','kode_tps'),1):'',keys=new Set([id,code].filter(Boolean));
-    if(keys.size&&(CASCADE[sh]||[]).length){
-      for(const[cSh,cCol]of CASCADE[sh]){
-        const ci2=ci(cSh,cCol);if(ci2===-1)continue;
-        K.db[cSh]=(K.db[cSh]||[]).filter(cr=>{if(keys.has(S(cr[ci2],1))){save(cr,cSh,0);return 0}return 1});
-      }
-    }
-    return 1;
+  const delRow=(r,sh=K.cur,seen=new Set())=>{
+    if(!r)return;const vk=`${sh}\x1f${S(r[0],1)}`;if(seen.has(vk))return;seen.add(vk);
+    K.db[sh]=(K.db[sh]||[]).filter(x=>x!==r);save(r,sh,0);
+    const keys=new Set([S(r[0],1),sh==='tps'?S(cv(r,'tps','kode_tps'),1):''].filter(Boolean));
+    for(const[cSh,cIdx]of(CASCADE[sh]||[])){for(const cr of(K.db[cSh]||[]).slice()){if(keys.has(S(cr[cIdx],1)))delRow(cr,cSh,seen)}}
   };
   const persist=()=>{clearAcCache();try{L.sp_st=JSON.stringify({cur:K.cur,u:K.u,grid:K.grid,df:K.df});idb('kv','readwrite',s=>s.put(K.db,'mat'))}catch{}};
-  const dedupMut=q=>{const m=new Map();for(const x of q){const k=`${x.tn}\x1f${S(x.r?.[0],1)}`,p=m.get(k);if(!p)m.set(k,{...x,r:x.r.slice()});else if(x.y===0&&p.y===2)m.delete(k);else{p.y=x.y;p.r=x.r.slice()}}return[...m.values()]};
+  const dedupMut=q=>{const m=new Map();for(const x of q){const k=`${x.tn}\x1f${S(x.r?.[0],1)}`,p=m.get(k);if(!p){m.set(k,{...x,r:x.r.slice()});continue}if(x.y===0){p.y===2?m.delete(k):(p.y=0,p.r=x.r.slice())}else{if(p.y===0)p.y=1;p.r=x.r.slice()}}return[...m.values()]};
   async function req(p={}){
     p.u=L.u||K.u||'admin';
-    for(const[u,ct]of[[API.d1,'application/json'],[API.gas,'text/plain;charset=utf-8']]){
+    for(const[u,ct]of[[API.d1,'application/json'],[p.a!=='sync_gas'?API.gas:'','text/plain;charset=utf-8']]){
       if(!u)continue;
       try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':ct},body:JSON.stringify(p),signal:AbortSignal.timeout?.(15e3)});const j=await r.json();if(j?.ok)return j}catch{}
     }
@@ -100,7 +93,8 @@
         await idb('mut','readwrite',s=>{q.forEach(x=>s.delete(x.i))});
         q=await idb('mut','readonly',s=>s.getAll(),[]);
       }
-      const m=await req({a:'manifest',tn:SHS,cols:COLS});
+      let m=force?await req({a:'sync_gas',tn:SHS,cols:COLS,gasUrl:API.gas}):null;
+      if(!m?.v)m=await req({a:'manifest',tn:SHS,cols:COLS});
       if(!m?.v)throw 0;
       const pull=SHS.map((_,i)=>force||(m.v[i]&&m.v[i]!==ver[i])?{t:i}:null).filter(Boolean);
       if(pull.length&&!q.length){
@@ -148,7 +142,8 @@
     p.insertAdjacentHTML('beforeend',`<select data-a="enum"><option value="" disabled selected>⋯ lainnya</option><option value="${esc(b3.dataset.a)}" ${m3}>${esc(b3.textContent)}</option><option value="${esc(a)}" ${ex}>${esc(txt)}</option></select>`);
   };
   const inpBox=(tag,attrs,val='')=>`<div><${tag} ${attrs}>${tag==='textarea'?val:''}</${tag}><div></div></div>`;
-  const hint=(inp,txt)=>{if(!inp)return;const c=inp.dataset.col||'',v=S(inp.value),b=inp.nextElementSibling;if(b?.tagName==='DIV')txt!==undefined?b.textContent=txt:c!=='nik'&&(b.innerHTML=IMG_RE.test(v)?`<img src="${esc(v)}" width="160" onerror="this.remove()">`:'')};
+  const readForm=cs=>{const row=new Array(cs.length).fill('');QA('[data-col]').forEach(i=>{const j=cs.indexOf(i.dataset.col);if(j!==-1)row[j]=S(i.value)});return row};
+  const hint=(inp,txt)=>{if(!inp)return;const c=inp.dataset.col||'',v=S(inp.value),b=inp.nextElementSibling;if(b?.tagName==='DIV')txt!==undefined?b.textContent=txt:c!=='nik'&&(b.innerHTML=v&&(PIC_RE.test(c)||IMG_RE.test(v))?`<img src="${esc(v)}" width="160" onerror="this.remove()">`:'')};
 
   const stopScan=()=>{clearInterval(scTmr);scTmr=null;scStr?.getTracks().forEach(t=>t.stop());scStr=null;D.sv.srcObject=null;D.sb.hidden=1};
   const startScan=()=>{
@@ -193,14 +188,7 @@
       else{sah++;const id=S(cv(s,'suara','idcalon'),1);if(vm.has(id))vm.set(id,vm.get(id)+1)}
     });
     let tpsIn=evTps.size;
-    (K.db.rekap_tps||[]).forEach(rk=>{
-      const tc=cv(rk,'rekap_tps','tps'),tk=S(tc,1);
-      if(visRow(rk,'rekap_tps')&&okLoc(tc,cv(rk,'rekap_tps','dusun'))&&!evTps.has(tk)){
-        tpsIn++;evTps.add(tk);
-        sah+=N(cv(rk,'rekap_tps','suara_sah'));
-        batal+=N(cv(rk,'rekap_tps','suara_tidak_sah'));
-      }
-    });
+    (K.db.rekap_tps||[]).forEach(rk=>{const tc=cv(rk,'rekap_tps','tps');if(visRow(rk,'rekap_tps')&&okLoc(tc,cv(rk,'rekap_tps','dusun'))&&!evTps.has(S(tc,1))){tpsIn++;sah+=N(cv(rk,'rekap_tps','suara_sah'));batal+=N(cv(rk,'rekap_tps','suara_tidak_sah'))}});
     (K.db.anggaran||[]).forEach(a=>{km+=N(cv(a,'anggaran','masuk'));kk+=N(cv(a,'anggaran','keluar'))});
     const tot=sah+batal,part=dpt?((Math.max(sdh,tot)/dpt)*100).toFixed(1):'0.0',golputPct=tot?((batal/tot)*100).toFixed(1):'0.0',totTps=(K.db.tps||[]).filter(t=>okLoc(cv(t,'tps','kode_tps'),cv(t,'tps','dusun'))).length;
     return{dpt,sdh,blm,dis,calon,vm,sah,batal,tot,part,golputPct,tpsIn,totTps,saldo:km-kk};
@@ -231,7 +219,7 @@
   const masukBilik=u=>{
     K.db.users=K.db.users||[];
     let idx=K.db.users.findIndex(r=>S(r[0],1)===S(u,1)||S(cv(r,'users','nik'),1)===S(u,1));
-    if(idx===-1){const r=new Array(COLS.users.length).fill('');r[0]=u;r[ci('users','role')]='pemilih';r[ci('users','tps')]='TPS-01';r[ci('users','status_pilih')]='belum';K.db.users.push(r);save(r,'users',2);persist();idx=K.db.users.length-1}
+    if(idx===-1){const r=new Array(COLS.users.length).fill('');r[0]=u;r[2]='pemilih';r[10]='TPS-01';r[12]='belum';K.db.users.push(r);save(r,'users',2);persist();idx=K.db.users.length-1}
     const row=K.db.users[idx];
     if(S(cv(row,'users','status_pilih'),1)==='sudah')return showBukti(row);
     K.bilikIdx=idx;go('bilik');
@@ -272,7 +260,6 @@
     };
 
     if(m==='menu'){
-      addBtn('test-koneksi','Tes Koneksi');
       addBtn('back','< Kembali');
       addBtn('theme',L.theme==='dark'?'Terang':'Gelap');
       addBtn('demo','Simulasi');addBtn('reset','Reset DB');addBtn('logout','Keluar');
@@ -367,12 +354,6 @@
   const act={
     closemsg:()=>{K.conf=null;msg();render()},grid:()=>{K.grid=K.grid?0:1;persist();render()},dir:()=>{K.dir=-K.dir;K.page=1;render()},more:()=>{K.page++;render()},
     refresh:()=>{syn(1);render()},scan:startScan,'stop-scan':stopScan,print:()=>print(),'cancel-vote':()=>act.closemsg(),
-    'test-koneksi':async()=>{
-      msg('Menguji koneksi...');
-      const probe=async(u,ct,label)=>{if(!u)return`${label}=kosong`;const t=Date.now();try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':ct},body:'{"a":"manifest","tn":["users"]}',signal:AbortSignal.timeout?.(8e3)}),j=await r.json();return`${label}=${j?.ok?'OK':'GAGAL'} ${Date.now()-t}ms${j?.err?' ('+j.err+')':''}`}catch(e){return`${label}=ERROR ${Date.now()-t}ms (${e?.name||e})`}};
-      const[d,g]=await Promise.all([probe(API.d1,'application/json','D1'),probe(API.gas,'text/plain;charset=utf-8','GAS')]);
-      msg(`${d} • ${g}`);
-    },
     logout:()=>{stopScan();K.u=L.u='';K.slice='';K.bilikIdx=null;regMode=0;persist();render()},
     file:b=>{b.dataset.cam?D.fc.setAttribute('capture','environment'):D.fc.removeAttribute('capture');D.fc.click()},
     'df-clr':()=>{K.df={tps:'',dusun:''};persist();render()},
@@ -409,9 +390,7 @@
     bukti:()=>showBukti(K.db.users[K.idx]),
     dup:()=>{
       if(!(K.idx>=0)||!can('add',K.cur))return;
-      const cs=COLS[K.cur],row=K.db[K.cur][K.idx].slice();
-      QA('[data-col]',D.fb).forEach(i=>{const j=cs.indexOf(i.dataset.col);if(j!==-1)row[j]=S(i.value)});
-      row[0]=gid();
+      const row=readForm(COLS[K.cur]);row[0]=gid();
       if(K.cur==='users'){const nk=ci('users','nik');if(nk!==-1)row[nk]=''}
       (K.db[K.cur]=K.db[K.cur]||[]).push(row);save(row,K.cur,2);persist();
       go('form',K.db[K.cur].length-1);msg('Data diduplikasi');
@@ -426,18 +405,16 @@
       persist();role()==='pemilih'?showBukti(ur):(go('dash'),msg('Suara tercatat!'));
     },
     save:()=>{
-      const cs=COLS[K.cur],old=K.idx>=0?K.db[K.cur][K.idx]:null;
-      const row=old?old.slice():new Array(cs.length).fill('');
-      QA('[data-col]',D.fb).forEach(i=>{const j=cs.indexOf(i.dataset.col);if(j!==-1)row[j]=S(i.value)});
+      const cs=COLS[K.cur],base=(K.idx>=0&&K.db[K.cur][K.idx])?K.db[K.cur][K.idx].slice():new Array(cs.length).fill('');
+      const row=readForm(cs).map((v,i)=>v||base[i]||'');
       if(!row[0])row[0]=gid();
-      if(old&&S(old[0],1)!==S(row[0],1))return msg('ID tidak boleh diubah saat edit');
       const err=validRow(row,K.cur);if(err)return msg(err);
-      if((K.db[K.cur]=K.db[K.cur]||[]).some((r,i)=>i!==K.idx&&S(r[0],1)===S(row[0],1)))return msg('ID sudah terdaftar');
-      if(K.cur==='users'){const nk=cv(row,'users','nik');if(nk&&K.db.users.some((r,i)=>i!==K.idx&&S(cv(r,'users','nik'),1)===S(nk,1)))return msg('NIK sudah terdaftar!')}
+      if((K.db[K.cur]||[]).some((r,i)=>i!==K.idx&&S(r[0],1)===S(row[0],1)))return msg('ID sudah terdaftar');
+      if(K.cur==='users'){const nk=cv(row,'users','nik');if(nk&&(K.db.users||[]).some((r,i)=>i!==K.idx&&S(cv(r,'users','nik'),1)===S(nk,1)))return msg('NIK sudah terdaftar!')}
       K.idx===-1?(K.db[K.cur].push(row),save(row,K.cur,2)):(K.db[K.cur][K.idx]=row,save(row,K.cur,1));
       persist();go('list');msg('Data tersimpan');
     },
-    del:()=>{if(!askConf('del','Klik Hapus sekali lagi'))return;const t=K.db[K.cur][K.idx];delRow(K.cur,t);persist();go('list')},
+    del:()=>{if(!askConf('del','Klik Hapus sekali lagi'))return;delRow(K.db[K.cur][K.idx]);persist();go('list')},
     reset:()=>{if(!askConf('reset','Klik Reset DB sekali lagi'))return;stopScan();idb('kv','readwrite',s=>s.clear());idb('mut','readwrite',s=>s.clear());SHS.forEach(s=>K.db[s]=[]);L.vs='[]';persist();render()},
     's-bulk':()=>{const n=COLS[K.cur].length;QA('[data-idx]',D.ls).forEach(d=>{const i=+d.dataset.idx;if(K.db[K.cur][i]){const p=d.textContent.split('|').map(x=>S(x));while(p.length<n)p.push('');K.db[K.cur][i]=p.slice(0,n);save(K.db[K.cur][i],K.cur,1)}});persist();go('list')},
     'cetak-ba':()=>{
@@ -462,16 +439,15 @@
         const idxs=matched();
         if(!idxs.length)return msg('Tidak ada data yang cocok dengan filter');
         if(!askConf('clear',`Hapus ${idxs.length} baris hasil filter pada ${K.cur}? Pilih aksi -> hapus hasil filter lagi.`))return;
-        const targets=idxs.map(i=>K.db[K.cur]?.[i]).filter(Boolean);
-        for(const r of targets)delRow(K.cur,r);
-        K.conf=null;persist();render();msg(`${targets.length} baris hasil filter dihapus`);
+        idxs.map(i=>K.db[K.cur]?.[i]).filter(Boolean).forEach(r=>delRow(r,K.cur));
+        K.conf=null;persist();render();msg(`${idxs.length} baris hasil filter dihapus`);
       }
     }
   };
 
   const _dbSig=d=>{if(!d)return'';let s='';for(const k in d){const r=d[k];let h=r?.length||0;if(r)for(let i=0;i<r.length;i++){const row=r[i];if(!row||typeof row!=='object'){h=(h*31+String(row).length)|0;continue}let v='';for(let j=0;j<row.length;j++)v+=String(row[j]??'')+'\x1f';h=(h*31+v.length+(v.charCodeAt(0)||0)+(v.charCodeAt(v.length>>1)||0)+(v.charCodeAt(v.length-1)||0))|0}s+=`${k}:${h}|`}return s};
   const _syncAc=inp=>{const pair=_ac.get(_k),len=inp.value.trim().length,mode=len===0?1:len>=3?2:0;if(!pair||_full===mode)return;if(mode===0)(_dl.textContent='',_full=0);else if(mode===1)(_dl.innerHTML=pair[0],_full=1);else if(_full===1&&pair[1])(_dl.insertAdjacentHTML('beforeend',pair[1]),_full=2);else(_dl.innerHTML=pair[0]+pair[1],_full=2)};
-  if(!globalThis._acBound){globalThis._acBound=1;addEventListener('focusin',({target:inp})=>{if(inp?.tagName!=='INPUT')return;const col=inp.dataset.col||inp.name,src=inp.dataset.ac?.trim()||'',sh=K?.cur||'',isNum=inp.type==='number',key=`${isNum?'n:':''}${src?`s:${src}`:`c:${sh}:${col}`}`;if(!K?.db||!K?.u||regMode||inp.readOnly||inp.disabled||!/^(|text|search|tel|url|email|number)$/.test(inp.type)||(!col&&!src)||(!src&&(!sh||PIC_RE.test(col))))return inp.removeAttribute('list');const sig=_dbSig(K.db);if(_sig!==sig)(_sig=sig,clearAcCache());_dl||=document.body.appendChild(Object.assign(document.createElement('datalist'),{id:'_ac'}));if(inp.getAttribute('list')!=='_ac')inp.setAttribute('list','_ac');if(!_ac.has(key)){const freq=new Map(),dbKeys=Object.keys(K.db),p=src.indexOf(':'),a=p<0?'':src.slice(0,p),r=(p<0?src:src.slice(p+1))||'0',idx0=src?-1:ci(sh,col),tSh=idx0>=0?(resolveRef(col)||sh):sh,tCol=src?(/^\d+$/.test(r)?+r:r):(idx0>=0&&tSh===sh?idx0:col);for(const sSh of(src?(!a||a==='*'?dbKeys:[a]):[tSh])){const realSh=K.db[sSh]?sSh:dbKeys.find(k=>k.toLowerCase()===sSh.toLowerCase()),rows=realSh&&K.db[realSh],idx=realSh?(typeof tCol==='number'?tCol:ci(realSh,tCol)):-1;if(rows?.length&&idx>=0)for(const row of rows){const s=String(row?.[idx]??'').trim();if(s&&(!isNum||Number.isFinite(+s))){const low=s.toLowerCase(),h=freq.get(low);h?h[1]++:freq.set(low,[s,1])}}}const opts=[...freq.values()].sort((a,b)=>(b[1]-a[1])||(a[0]>b[0])||-1).map(([v])=>`<option value="${esc(v)}">`);_ac.set(key,[opts.slice(0,7).join(''),opts.slice(7).join('')])}if(_k!==key)(_k=key,_full=-1);_syncAc(inp)});addEventListener('input',({target:inp})=>{if(inp?.tagName==='INPUT'&&inp.getAttribute('list')==='_ac'&&_k)_syncAc(inp)})}
+  if(!globalThis._acBound){globalThis._acBound=1;addEventListener('focusin',({target:inp})=>{if(inp?.tagName!=='INPUT')return;const col=inp.dataset.col||inp.name,src=inp.dataset.ac?.trim()||'',sh=K?.cur||'',isNum=inp.type==='number',key=`${isNum?'n:':''}${src?`s:${src}`:`c:${sh}:${col}`}`;if(!K?.db||!K?.u||regMode||inp.readOnly||inp.disabled||!/^(|text|search|tel|url|email|number)$/.test(inp.type)||(!col&&!src)||(!src&&(!sh||PIC_RE.test(col))))return inp.removeAttribute('list');const sig=_dbSig(K.db);if(_sig!==sig)(_sig=sig,clearAcCache());_dl||=document.body.appendChild(Object.assign(document.createElement('datalist'),{id:'_ac'}));if(inp.getAttribute('list')!=='_ac')inp.setAttribute('list','_ac');if(!_ac.has(key)){const freq=new Map(),dbKeys=Object.keys(K.db),p=src.indexOf(':'),a=p<0?'':src.slice(0,p),r=(p<0?src:src.slice(p+1))||'0',idx0=src?-1:ci(sh,col),tSh=idx0>=0?(resolveRef(col)||sh):sh,tCol=src?(/^\d+$/.test(r)?+r:r):(idx0>=0&&tSh===sh?idx0:col);for(const sSh of(src?(!a||a==='*'?dbKeys:[a]):[tSh])){const realSh=K.db[sSh]?sSh:dbKeys.find(k=>k.toLowerCase()===sSh.toLowerCase()),rows=realSh&&K.db[realSh],idx=realSh?(typeof tCol==='number'?tCol:ci(realSh,tCol)):-1;if(rows?.length&&idx>=0)for(const row of rows){const s=String(row?.[idx]??'').trim();if(s&&(!isNum||Number.isFinite(+s))){const low=s.toLowerCase(),h=freq.get(low);h?h[1]++:freq.set(low,[s,1])}}}const opts=[...freq.values()].sort((a,b)=>(b[1]-a[1])||+(a[0]>b[0])||-1).map(([v])=>`<option value="${esc(v)}">`);_ac.set(key,[opts.slice(0,7).join(''),opts.slice(7).join('')])}if(_k!==key)(_k=key,_full=-1);_syncAc(inp)});addEventListener('input',({target:inp})=>{if(inp?.tagName==='INPUT'&&inp.getAttribute('list')==='_ac'&&_k)_syncAc(inp)})}
 
   if(!globalThis._uiBound){
     globalThis._uiBound=1;
