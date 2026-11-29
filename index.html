@@ -62,6 +62,20 @@
 
   const idb=(st,m,fn,fb=null)=>new Promise(res=>{if(!db)return res(fb);try{const tx=db.transaction(st,m),r=fn(tx.objectStore(st));if(!r){tx.oncomplete=()=>res(1);tx.onerror=()=>res(fb);return}r.onsuccess=()=>res(r.result??fb);r.onerror=()=>res(fb)}catch{res(fb)}});
   const save=(r,tn=K.cur,y=2)=>{idb('mut','readwrite',s=>s.put({i:`${Date.now().toString(36).padStart(9,'0')}_${(++seq).toString(36).padStart(5,'0')}`,tn,y,r:r.slice()}));clearTimeout(stmr);stmr=setTimeout(()=>syn(),150)};
+  const CASCADE={tps:[['rekap_tps','tps'],['saksi','tps'],['logistik','tps'],['pengaduan','tps']],calon:[['saksi','idcalon']]};
+  const delRow=(sh,r)=>{
+    if(!r)return 0;
+    K.db[sh]=(K.db[sh]||[]).filter(x=>x!==r);
+    save(r,sh,0);
+    const id=S(r[0],1),code=sh==='tps'?S(cv(r,'tps','kode_tps'),1):'',keys=new Set([id,code].filter(Boolean));
+    if(keys.size&&(CASCADE[sh]||[]).length){
+      for(const[cSh,cCol]of CASCADE[sh]){
+        const ci2=ci(cSh,cCol);if(ci2===-1)continue;
+        K.db[cSh]=(K.db[cSh]||[]).filter(cr=>{if(keys.has(S(cr[ci2],1))){save(cr,cSh,0);return 0}return 1});
+      }
+    }
+    return 1;
+  };
   const persist=()=>{clearAcCache();try{L.sp_st=JSON.stringify({cur:K.cur,u:K.u,grid:K.grid,df:K.df});idb('kv','readwrite',s=>s.put(K.db,'mat'))}catch{}};
   const dedupMut=q=>{const m=new Map();for(const x of q){const k=`${x.tn}\x1f${S(x.r?.[0],1)}`,p=m.get(k);if(!p){m.set(k,{...x,r:x.r.slice()});continue}if(x.y===0){p.y===2?m.delete(k):(p.y=0,p.r=x.r.slice())}else if(p.y!==0)p.r=x.r.slice()}return[...m.values()]};
   async function req(p={}){
@@ -407,7 +421,7 @@
       K.idx===-1?(K.db[K.cur].push(row),save(row,K.cur,2)):(K.db[K.cur][K.idx]=row,save(row,K.cur,1));
       persist();go('list');msg('Data tersimpan');
     },
-    del:()=>{if(!askConf('del','Klik Hapus sekali lagi'))return;const t=K.db[K.cur][K.idx];K.db[K.cur]=K.db[K.cur].filter(r=>r!==t);save(t,K.cur,0);persist();go('list')},
+    del:()=>{if(!askConf('del','Klik Hapus sekali lagi'))return;const t=K.db[K.cur][K.idx];delRow(K.cur,t);persist();go('list')},
     reset:()=>{if(!askConf('reset','Klik Reset DB sekali lagi'))return;stopScan();idb('kv','readwrite',s=>s.clear());idb('mut','readwrite',s=>s.clear());SHS.forEach(s=>K.db[s]=[]);L.vs='[]';persist();render()},
     's-bulk':()=>{const n=COLS[K.cur].length;QA('[data-idx]',D.ls).forEach(d=>{const i=+d.dataset.idx;if(K.db[K.cur][i]){const p=d.textContent.split('|').map(x=>S(x));while(p.length<n)p.push('');K.db[K.cur][i]=p.slice(0,n);save(K.db[K.cur][i],K.cur,1)}});persist();go('list')},
     'cetak-ba':()=>{
@@ -432,9 +446,9 @@
         const idxs=matched();
         if(!idxs.length)return msg('Tidak ada data yang cocok dengan filter');
         if(!askConf('clear',`Hapus ${idxs.length} baris hasil filter pada ${K.cur}? Pilih aksi -> hapus hasil filter lagi.`))return;
-        const drop=new Set(idxs);
-        K.db[K.cur]=(K.db[K.cur]||[]).filter((r,i)=>{if(drop.has(i)){save(r,K.cur,0);return 0}return 1});
-        K.conf=null;persist();render();msg(`${idxs.length} baris hasil filter dihapus`);
+        const targets=idxs.map(i=>K.db[K.cur]?.[i]).filter(Boolean);
+        for(const r of targets)delRow(K.cur,r);
+        K.conf=null;persist();render();msg(`${targets.length} baris hasil filter dihapus`);
       }
     }
   };
