@@ -77,7 +77,16 @@
     return 1;
   };
   const persist=()=>{clearAcCache();try{L.sp_st=JSON.stringify({cur:K.cur,u:K.u,grid:K.grid,df:K.df});idb('kv','readwrite',s=>s.put(K.db,'mat'))}catch{}};
-  const dedupMut=q=>{const m=new Map();for(const x of q){const k=`${x.tn}\x1f${S(x.r?.[0],1)}`,p=m.get(k);if(!p){m.set(k,{...x,r:x.r.slice()});continue}if(x.y===0){p.y===2?m.delete(k):(p.y=0,p.r=x.r.slice())}else if(p.y!==0)p.r=x.r.slice()}return[...m.values()]};
+  const dedupMut=q=>{
+    const m=new Map();
+    for(const x of q){
+      const k=`${x.tn}\x1f${S(x.r?.[0],1)}`,p=m.get(k);
+      if(!p){m.set(k,{...x,r:x.r.slice()});continue}
+      if(x.y===0){p.y===2?m.delete(k):(p.y=0,p.r=x.r.slice())}
+      else if(p.y!==0){p.y=x.y;p.r=x.r.slice()}
+    }
+    return[...m.values()];
+  };
   async function req(p={}){
     p.u=L.u||K.u||'admin';
     for(const[u,ct]of[[API.d1,'application/json'],[p.a!=='sync_gas'?API.gas:'','text/plain;charset=utf-8']]){
