@@ -45,7 +45,8 @@ const act={
     const d=Object.fromEntries(QA('[data-col]').map(i=>[i.dataset.col,S(i.value)]));
     if(!d.user||!d.nama)return msg('Nama Pengguna & Nama wajib diisi');
     if(d.nik.replace(/\D/g,'').length!==16)return msg('NIK wajib 16 digit');
-    if(N(d.umur)<17)return msg('Minimal 17 tahun');
+    const dob=d.tgl_lahir?new Date(d.tgl_lahir):null;
+    if(!dob||isNaN(dob)||Math.floor((Date.now()-dob)/315576e5)<17)return msg('Minimal 17 tahun');
     if((K.db.users||[]).some(r=>S(r[0],1)===S(d.user,1)||S(cv(r,'users','nik'),1)===S(d.nik,1)))return msg('Nama Pengguna / NIK sudah terdaftar');
     d.role='pemilih';
     const row=COLS.users.map(c=>d[c]||(c==='tps'?'TPS-01':c==='status_pilih'?'belum':''));
@@ -134,6 +135,8 @@ if(!globalThis._acBound){
     if(inp.getAttribute('list')!=='_ac')inp.setAttribute('list','_ac');
     if(!_ac.has(key)){
       const freq=new Map(),dbKeys=Object.keys(K.db),p=src.indexOf(':'),a=p<0?'':src.slice(0,p),r=(p<0?src:src.slice(p+1))||'0',idx0=src?-1:ci(sh,col),tSh=idx0>=0?(resolveRef(col)||sh):sh,tCol=src?(/^\d+$/.test(r)?+r:r):(idx0>=0&&tSh===sh?idx0:col);
+      if(col==='jk')for(const v of['L','P'])freq.set(v.toLowerCase(),[v,999]);
+      else if(col==='disabilitas')for(const v of['Tidak','Fisik','Netra','Rungu','Mental','Lansia'])freq.set(v.toLowerCase(),[v,999]);
       for(const sSh of(src?(!a||a==='*'?dbKeys:[a]):[tSh])){
         const realSh=K.db[sSh]?sSh:dbKeys.find(k=>k.toLowerCase()===sSh.toLowerCase()),rows=realSh&&K.db[realSh],idx=realSh?(typeof tCol==='number'?tCol:ci(realSh,tCol)):-1;
         if(rows?.length&&idx>=0)for(const row of rows){

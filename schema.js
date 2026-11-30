@@ -5,7 +5,7 @@ export const DESA={nama:'PANITIA PILKADES CILILITAN',kec:'Kec. Picung, Kab. Pand
 
 export const DB_DEF={
   calon:['idcalon,nourut,nama,panggilan,nik,pendidikan,pekerjaan,visi_misi,foto,status','nourut,nama,pendidikan,status','','','nourut:number,nik:number,visi_misi:textarea'],
-  users:['user,password,role,nik,kk,nama,jk,umur,dusun,rt_rw,tps,disabilitas,status_pilih,jam_hadir,petugas,foto_verif','nama,nik,role,tps,status_pilih','','role:roles:role,tps:tps:kode_tps,dusun:tps:dusun','password:password,nik:number,kk:number,umur:number'],
+  users:['user,password,role,nik,kk,nama,jk,tgl_lahir,dusun,rt_rw,tps,disabilitas,status_pilih,jam_hadir,petugas,foto_verif','nama,nik,role,tps,status_pilih','','role:roles:role,jk:users:jk,dusun:tps:dusun,rt_rw:users:rt_rw,tps:tps:kode_tps,disabilitas:users:disabilitas','password:password,nik:number,kk:number,tgl_lahir:date'],
   suara:['idsuara,tps,dusun,idcalon,nourut,namacalon,jenis,waktu,petugas,hash','tps,nourut,namacalon,jenis,waktu','','tps:tps:kode_tps,dusun:tps:dusun,idcalon:calon:idcalon','nourut:number'],
   rekap_tps:['idrekap,tps,dusun,dpt_hadir,suara_sah,suara_tidak_sah,total_surat,sisa_surat,saksi_ok,lokasi,foto_c1,status,waktu','tps,dusun,suara_sah,suara_tidak_sah,status','','tps:tps:kode_tps,dusun:tps:dusun','dpt_hadir:number,suara_sah:number,suara_tidak_sah:number,total_surat:number,sisa_surat:number'],
   tps:['idtps,kode_tps,dusun,lokasi_tps,ketua_kpps,hp_kpps,target_dpt,koordinat,status','kode_tps,dusun,ketua_kpps,target_dpt,status','','','hp_kpps:tel,target_dpt:number'],

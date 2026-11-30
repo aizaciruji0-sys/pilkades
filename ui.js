@@ -110,7 +110,16 @@ export async function fetchDukcapil(nik){
   const clean=String(nik||'').replace(/\D/g,''),ni=Q('[data-col="nik"]',D.fb);if(clean.length!==16)return;
   let d=null;
   if(API.dukcapil)try{const r=await fetch(API.dukcapil,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nik:clean}),signal:AbortSignal.timeout?.(8e3)});const j=await r.json();if(j?.ok&&j.data)d=j.data}catch{}
-  if(!d){const u=(K.db.users||[]).find(r=>cv(r,'users','nik')===clean);if(u)d=Object.fromEntries(['kk','nama','jk','umur','dusun','rt_rw','tps','disabilitas'].map(k=>[k,cv(u,'users',k)]))}
+  if(!d){const u=(K.db.users||[]).find(r=>cv(r,'users','nik')===clean);if(u)d=Object.fromEntries(['kk','nama','jk','tgl_lahir','dusun','rt_rw','tps','disabilitas'].map(k=>[k,cv(u,'users',k)]))}
+  if(!d){
+    let dd=+clean.slice(6,8),mm=+clean.slice(8,10),yy=+clean.slice(10,12),jk='L';if(dd>40){dd-=40;jk='P'}
+    const yr=(yy<=new Date().getFullYear()%100?2e3:1900)+yy,tgl=`${yr}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`,age=Math.floor((Date.now()-new Date(yr,mm-1,dd))/315576e5);
+    if(dd>=1&&dd<=31&&mm>=1&&mm<=12&&age>=17&&age<120)d={jk,tgl_lahir:tgl,tps:K.db.tps?.[0]?cv(K.db.tps[0],'tps','kode_tps'):'TPS-01',dusun:K.db.tps?.[0]?cv(K.db.tps[0],'tps','dusun'):'Dusun Krajan'};
+  }
+  if(!d)return hint(ni,'NIK tidak valid');
+  for(const[k,v]of Object.entries(d)){const el=Q(`[data-col="${k}"]`,D.fb);if(el&&v&&!el.value)el.value=v}
+  hint(ni,d.nama||`Valid (${d.jk}/${d.tgl_lahir||''})`);
+}
   if(!d){
     let dd=+clean.slice(6,8),mm=+clean.slice(8,10),yy=+clean.slice(10,12),jk='L';if(dd>40){dd-=40;jk='P'}
     const yr=(yy<=new Date().getFullYear()%100?2e3:1900)+yy,age=Math.floor((Date.now()-new Date(yr,mm-1,dd))/315576e5);
@@ -144,7 +153,19 @@ export function render(){
     D.h.hidden=D.tl.hidden=D.db.hidden=D.ls.hidden=D.bb.hidden=1;D.fb.hidden=0;
     const ds=desa();
     D.fb.innerHTML=regMode
-      ?`<h3>PENDAFTARAN — ${esc(ds.nama)}</h3>${['user|Nama Pengguna','password|Kata Sandi','nik|NIK (16 Digit)','kk|Nomor KK','nama|Nama Lengkap','jk|Jenis Kelamin (L/P)','umur|Umur','dusun|Dusun','rt_rw|RT/RW','tps|Kode TPS','disabilitas|Disabilitas'].map(x=>{const[c,lb]=x.split('|');return c==='password'?pwBox(`data-col="${c}" placeholder="${lb}"`):inpBox('input',`data-col="${c}" placeholder="${lb}"${c==='tps'?' data-ac="tps:kode_tps"':''}`)}).join('')}`
+      ?`<h3>PENDAFTARAN — ${esc(ds.nama)}</h3>${[
+        ['user','Nama Pengguna','',''],
+        ['password','Kata Sandi','password',''],
+        ['nik','NIK (16 Digit)','number',''],
+        ['kk','Nomor KK','number',''],
+        ['nama','Nama Lengkap','',''],
+        ['jk','Jenis Kelamin (L/P)','','users:jk'],
+        ['tgl_lahir','Tanggal Lahir','date',''],
+        ['dusun','Dusun','','tps:dusun'],
+        ['rt_rw','RT/RW','','users:rt_rw'],
+        ['tps','Kode TPS','','tps:kode_tps'],
+        ['disabilitas','Disabilitas','','users:disabilitas']
+      ].map(([c,lb,tp,ac])=>c==='password'?pwBox(`data-col="${c}" placeholder="${lb}"`):inpBox('input',`${tp?`type="${tp}" `:''}data-col="${c}" placeholder="${lb}"${ac?` data-ac="${ac}"`:''}`)).join('')}`
       :`<h3>MASUK — ${esc(ds.nama)}</h3>${inpBox('input','data-f="user" placeholder="Nama Pengguna / NIK"')}${pwBox('data-f="password" placeholder="Kata Sandi"')}`;
     regMode?(addBtn('reg','Daftar'),addBtn('t-reg','< Masuk')):(addBtn('login','Masuk'),addBtn('t-reg','Daftar Baru'),addBtn('bypass','Admin Demo'));
     return;
