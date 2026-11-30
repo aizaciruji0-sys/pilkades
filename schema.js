@@ -27,7 +27,7 @@ export const QA=(s,p=D.fb)=>[...p.querySelectorAll(s)];
 export const K={u:L.u||'',cur:'users',v:'dash',idx:null,page:1,sort:0,dir:1,grid:0,conf:null,raw:'',slice:'',bilikIdx:null,pickBilik:0,df:{tps:'',dusun:''},db:{}};
 
 export let SHS=Object.keys(DB_DEF),COLS={},VIS={},FORMS={},DLS={},TYPES={},CASCADE={};
-let seq=0;
+let seq=0,prevCols={};
 
 export const S=(v,l)=>{const s=String(v??'').trim();return l?s.toLowerCase():s};
 export const N=v=>{const n=parseFloat(String(v??'').replace(/[^\d.-]/g,''));return isFinite(n)&&n>0?n:0};
@@ -63,16 +63,25 @@ export const applySchema=()=>{
     });
     for(const[t,cfg]of Object.entries(DB_DEF))if(!defs[t])defs[t]=cfg;
   }
+  const oldCols={...prevCols};
   SHS=Object.keys(defs);COLS={};VIS={};FORMS={};DLS={};TYPES={};
   SHS.forEach(s=>{
     const[c,v,f,dlv,tp]=defs[s];
-    COLS[s]=c.split(',').map(x=>x.trim()).filter(Boolean);
+    const nextC=c.split(',').map(x=>x.trim()).filter(Boolean);
+    const oldC=oldCols[s];
+    if(oldC&&oldC.length&&K.db[s]?.length&&(oldC.length!==nextC.length||oldC.some((x,i)=>x!==nextC[i]))){
+      const idxMap=new Map(oldC.map((col,i)=>[col.toLowerCase(),i]));
+      K.db[s]=K.db[s].map(r=>nextC.map((col,i)=>{const j=idxMap.get(col.toLowerCase());return j!==undefined?(r[j]??''):(i<r.length&&!oldC[i]?r[i]:'')}));
+    }
+    COLS[s]=nextC;
+    prevCols[s]=nextC.slice();
     VIS[s]=v.split(',').map(x=>x.trim()).filter(Boolean);
     FORMS[s]=f?f.split(',').map(x=>x.trim()).filter(Boolean):[];
     DLS[s]=parsePairs(dlv);
     TYPES[s]=parsePairs(tp);
     K.db[s]=K.db[s]||[];
   });
+  for(const k of Object.keys(K.db))if(!SHS.includes(k))delete K.db[k];
   CASCADE=Object.fromEntries(['tps','calon'].map(p=>[p,SHS.filter(s=>s!==p&&s!=='users'&&s!=='suara').flatMap(s=>COLS[s].map((c,i)=>((p==='tps'&&c==='tps')||(p==='calon'&&c==='idcalon'))?[s,i]:null)).filter(Boolean)]));
   if(D.sh)D.sh.dataset.s='';if(D.st)D.st.dataset.c='';
 };

@@ -38,7 +38,12 @@ export const delRow=(tn,row,seen=new Set())=>{
 };
 
 export const persist=()=>{
+  const before=Object.fromEntries(SHS.map(s=>[s,(COLS[s]||[]).join(',')]));
   applySchema();
+  SHS.forEach(s=>{
+    const after=(COLS[s]||[]).join(',');
+    if(before[s]&&before[s]!==after&&K.db[s]?.length)K.db[s].forEach(r=>save(r,s,1));
+  });
   onClearAc();
   try{L.sp_st=JSON.stringify({cur:K.cur,u:K.u,grid:K.grid,df:K.df});idb('kv','readwrite',s=>s.put(K.db,'mat'))}catch{}
 };
@@ -97,7 +102,9 @@ export async function syn(force=0){
     if(pull.length&&!q.length){
       const b=await req({a:'pull_batch',reqs:pull,tn:SHS,cols:COLS});
       if(b.ok&&b.results){
-        b.results.forEach(x=>{const n=SHS[x?.t];if(n&&x?.v){ver[x.t]=x.v;K.db[n]=x.r||[]}});
+        const skRes=b.results.find(x=>SHS[x?.t]==='skema');
+        if(skRes){ver[skRes.t]=skRes.v;K.db.skema=skRes.r||[];applySchema()}
+        b.results.forEach(x=>{const n=SHS[x?.t];if(n&&x?.v&&n!=='skema'){ver[x.t]=x.v;K.db[n]=x.r||[]}});
         L.vs=JSON.stringify(ver);
         persist();
         if(K.u&&K.idx===null&&K.v!=='edit')onSyncRender();
