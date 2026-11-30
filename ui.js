@@ -120,15 +120,6 @@ export async function fetchDukcapil(nik){
   for(const[k,v]of Object.entries(d)){const el=Q(`[data-col="${k}"]`,D.fb);if(el&&v&&!el.value)el.value=v}
   hint(ni,d.nama||`Valid (${d.jk}/${d.tgl_lahir||''})`);
 }
-  if(!d){
-    let dd=+clean.slice(6,8),mm=+clean.slice(8,10),yy=+clean.slice(10,12),jk='L';if(dd>40){dd-=40;jk='P'}
-    const yr=(yy<=new Date().getFullYear()%100?2e3:1900)+yy,age=Math.floor((Date.now()-new Date(yr,mm-1,dd))/315576e5);
-    if(dd>=1&&dd<=31&&mm>=1&&mm<=12&&age>=17&&age<120)d={jk,umur:String(age),tps:K.db.tps?.[0]?cv(K.db.tps[0],'tps','kode_tps'):'TPS-01',dusun:K.db.tps?.[0]?cv(K.db.tps[0],'tps','dusun'):'Dusun Krajan'};
-  }
-  if(!d)return hint(ni,'NIK tidak valid');
-  for(const[k,v]of Object.entries(d)){const el=Q(`[data-col="${k}"]`,D.fb);if(el&&v&&!el.value)el.value=v}
-  hint(ni,d.nama||`Valid (${d.jk}/${d.umur}th)`);
-}
 
 export const showBukti=r=>{
   const ds=desa();
