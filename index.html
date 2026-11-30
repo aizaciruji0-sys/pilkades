@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
-  <title>SIPILKADES — Sistem Pemilihan Kepala Desa</title>
+  <title>SIPILKADES</title>
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22SIPILKADES%22%2C%22short_name%22%3A%22PILKADES%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%7D">
-  <style>:root{--g:4px;--h:44px}:root[data-theme=dark],:root[data-theme=dark] :is(img,video){filter:invert(1)}*{box-sizing:border-box;min-width:0;margin:0;padding:0;border:0;outline:0}[hidden]{display:none!important}body{display:flex;flex-direction:column;gap:var(--g);min-height:100dvh;padding:var(--g);background:Canvas;color:CanvasText;font:14px/1.3 sans-serif;overflow-x:clip;overflow-wrap:anywhere}img,video{display:block;max-width:100%;height:auto}header,footer,main,#tools,#box-form,#bb,#bn-ft,#box-dash>div:first-child{display:flex;flex-wrap:wrap;gap:var(--g);width:100%}main{flex:1 1 auto;align-content:flex-start}header,footer,#bn-ft{position:sticky;z-index:10;background:Canvas;color:CanvasText}header{top:0;flex-wrap:nowrap;padding-top:env(safe-area-inset-top,0px)}footer,#bn-ft{bottom:0;margin-top:auto;padding-bottom:env(safe-area-inset-bottom,0px)}footer>:is(button,select),#bn-ft>:is(button,select),header>input{flex:1 1 0}button,input,select,textarea{flex:1 1 130px;width:100%;height:var(--h);padding:0 10px;border:1px solid;background:transparent;color:inherit;font:inherit}button,input,select{max-height:var(--h)}input[type=date]{appearance:none;display:block}button{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:2px 4px;font-size:clamp(9px,min(2.6vw,calc(var(--h)*0.32)),13px);line-height:1.05;text-align:center}textarea{display:block;padding:11px 10px;resize:vertical}textarea:is([data-col=hide],[data-col=konten]){flex:1 1 100%;min-height:calc(100dvh - 180px)}header>button{flex:0 0 var(--h);width:var(--h);padding:0 2px}#msg{display:block;padding:6px 4px;font-weight:bold}#box-form>h3,#box-dash>div:nth-child(-n+2),#bb>div:first-child{flex:1 1 100%;grid-column:1/-1}#box-form>div,#bb>div:not(:first-child){flex:1 1 200px;display:flex;flex-direction:column;gap:var(--g)}#box-form>div>div:empty{display:none}#box-dash,#list{display:grid;gap:var(--g);width:100%}#box-dash,body[data-grid="1"] #list{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}#box-dash>button{justify-content:flex-start;gap:4px;padding:2px 6px;text-align:left}progress{width:100%;height:12px}#list{grid-template-columns:minmax(0,1fr)}#list>div{display:flex;align-items:center;min-height:var(--h);padding:12px 4px}body[data-grid="1"] #list>div{flex-direction:column;align-items:flex-start;padding:4px}body[data-grid="1"] #list img{width:100%;height:85px;margin-bottom:4px;object-fit:cover}#box-nota{flex-direction:column;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:var(--g);background:Canvas;color:CanvasText}#box-nota[open]{display:flex}#tape{flex:1 1 auto;padding:8px;white-space:pre-wrap;overflow-y:auto;font:13px/1.35 monospace}@media print{*{overflow:visible!important}body{display:block;min-height:0;padding:0}header,footer,#tools,#msg,#bn-ft{display:none!important}#box-nota{position:static;display:block;width:auto;height:auto;padding:0}#tape{width:58mm!important;padding:0;font:12px/1.25 monospace}}</style>
+  <style>:root{--g:4px;--h:44px}:root[data-theme=dark],:root[data-theme=dark] :is(img,video){filter:invert(1)}*{box-sizing:border-box;min-width:0;margin:0;padding:0;border:0;outline:0}[hidden]{display:none!important}body{display:flex;flex-direction:column;gap:var(--g);min-height:100dvh;padding:var(--g);background:Canvas;color:CanvasText;font:14px/1.3 sans-serif;overflow-x:clip;overflow-wrap:anywhere}img,video{display:block;max-width:100%;height:auto}header,footer,main,#tools,#box-form,#bb,#bn-ft,#box-dash>div:first-child{display:flex;flex-wrap:wrap;gap:var(--g);width:100%}main{flex:1 1 auto;align-content:flex-start}header,footer,#bn-ft{position:sticky;z-index:10;background:Canvas;color:CanvasText}header{top:0;flex-wrap:nowrap;padding-top:env(safe-area-inset-top,0px)}footer,#bn-ft{bottom:0;margin-top:auto;padding-bottom:env(safe-area-inset-bottom,0px)}footer>:is(button,select),#bn-ft>:is(button,select),header>input{flex:1 1 0}button,input,select,textarea{flex:1 1 130px;width:100%;height:var(--h);padding:0 10px;border:1px solid;background:transparent;color:inherit;font:inherit}button,input,select{max-height:var(--h)}input[type=date]{appearance:none;display:block}button{display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:2px 4px;font-size:clamp(9px,min(2.6vw,calc(var(--h)*0.32)),13px);line-height:1.05;text-align:center}textarea{display:block;padding:11px 10px;resize:vertical}textarea:is([data-col=hide],[data-col=konten]){flex:1 1 100%;min-height:calc(100dvh - 180px)}header>button{flex:0 0 var(--h);width:var(--h);padding:0 2px}#msg{display:block;padding:6px 4px;font-weight:bold}#box-form>h3,#box-dash>div:nth-child(-n+2),#bb>div:first-child{flex:1 1 100%;grid-column:1/-1}#box-form>div,#bb>div:not(:first-child){flex:1 1 200px;display:flex;flex-direction:column;gap:var(--g)}#box-form>div>div:empty{display:none}#box-dash,#list{display:grid;gap:var(--g);width:100%}.pw-w{position:relative;display:flex;align-items:center}.pw-w>input{padding-right:var(--h)}.pw-w>button{position:absolute;right:0;top:0;flex:none;width:var(--h);height:var(--h);border:0;font-size:15px}#box-dash,body[data-grid="1"] #list{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))}#box-dash>button{justify-content:flex-start;gap:4px;padding:2px 6px;text-align:left}progress{width:100%;height:12px}#list{grid-template-columns:minmax(0,1fr)}#list>div{display:flex;align-items:center;min-height:var(--h);padding:12px 4px}body[data-grid="1"] #list>div{flex-direction:column;align-items:flex-start;padding:4px}body[data-grid="1"] #list img{width:100%;height:85px;margin-bottom:4px;object-fit:cover}#box-nota{flex-direction:column;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:var(--g);background:Canvas;color:CanvasText}#box-nota[open]{display:flex}#tape{flex:1 1 auto;padding:8px;white-space:pre-wrap;overflow-y:auto;font:13px/1.35 monospace}@media print{*{overflow:visible!important}body{display:block;min-height:0;padding:0}header,footer,#tools,#msg,#bn-ft{display:none!important}#box-nota{position:static;display:block;width:auto;height:auto;padding:0}#tape{width:58mm!important;padding:0;font:12px/1.25 monospace}}</style>
 </head>
 <body>
-  <header id="h"><button data-a="menu">≡</button><input type="search" id="q" placeholder="Cari NIK / Nama / No TPS..."><button data-a="refresh">↻</button><button data-a="scan">Scan</button><button data-a="add">+add</button></header>
+  <header id="h"><button data-a="menu">≡</button><input type="search" id="q" placeholder="Cari..."><button data-a="refresh">↻</button><button data-a="scan">Pindai</button><button data-a="add">+Tambah</button></header>
   <mark id="msg" data-a="closemsg" hidden></mark>
-  <div id="sb" hidden><video id="sv" autoplay playsinline muted></video><button data-a="stop-scan">Tutup Scanner QR</button></div>
+  <div id="sb" hidden><video id="sv" autoplay playsinline muted></video><button data-a="stop-scan">Tutup</button></div>
   <main>
     <div id="tools">
       <select id="sh-sel" data-a="sh"></select><select id="st-sel" data-a="st"></select><button data-a="dir">^</button><button data-a="grid">#</button>
-      <select id="act-sel" data-a="act"><option value="" disabled selected>aksi</option><option value="edit">bulk edit</option><option value="tsv">export tsv</option><option value="imp">import tsv/csv</option><option value="demo">isi data simulasi</option><option value="clear">hapus hasil filter</option></select>
+      <select id="act-sel" data-a="act"><option value="" disabled selected>Aksi</option><option value="edit">Ubah Massal</option><option value="tsv">Ekspor TSV</option><option value="imp">Impor TSV/CSV</option><option value="demo">Data Simulasi</option><option value="clear">Hapus Filter</option></select>
     </div>
     <div id="box-form"></div><div id="box-dash"></div><div id="bb" hidden></div>
     <dialog id="box-nota"><pre id="tape"></pre><nav id="bn-ft"></nav></dialog>
@@ -26,45 +26,88 @@
   'use strict';
   const API={d1:'https://pilkades.aizaciruji0.workers.dev',gas:'https://script.google.com/macros/s/AKfycbwMgNHMVHV69CBnSh68cmjUiw7gKplrfbP0EBz0QbbLAgB6n2WeBi1Lrw_Q-D5MTd7SfA/exec',dukcapil:''},DESA={nama:'PANITIA PILKADES CILILITAN',kec:'Kec. Picung, Kab. Pandeglang, Prov. Banten',ketua:'H. Ahmad Fauzi, S.Pd',footer:'Sah & Rahasia - Dokumen Resmi Panitia'};
   const DB_DEF={
-    calon:['nourut,nama,pendidikan,status','idcalon,nourut,nama,panggilan,nik,pendidikan,pekerjaan,visi_misi,foto,status'],
-    users:['nama,nik,role,tps,status_pilih','user,password,role,nik,kk,nama,jk,umur,dusun,rt_rw,tps,disabilitas,status_pilih,jam_hadir,petugas,foto_verif'],
-    suara:['tps,nourut,namacalon,jenis,waktu','idsuara,tps,dusun,idcalon,nourut,namacalon,jenis,waktu,petugas,hash'],
-    rekap_tps:['tps,dusun,suara_sah,suara_tidak_sah,status','idrekap,tps,dusun,dpt_hadir,suara_sah,suara_tidak_sah,total_surat,sisa_surat,saksi_ok,lokasi,foto_c1,status,waktu'],
-    tps:['kode_tps,dusun,ketua_kpps,target_dpt,status','idtps,kode_tps,dusun,lokasi_tps,ketua_kpps,hp_kpps,target_dpt,koordinat,status'],
-    saksi:['nama,idcalon,tps,hadir','idsaksi,nama,nik,hp,idcalon,tps,mandat_no,hadir,foto'],
-    logistik:['nama_barang,tps,jumlah_kirim,kondisi','idlogistik,nama_barang,tps,jumlah_kirim,jumlah_kembali,kondisi,penerima,waktu,foto'],
-    pengaduan:['tanggal,tps,kategori,status','idpengaduan,tanggal,pelapor,hp,tps,kategori,kronologi,bukti_foto,status,tindak_lanjut'],
-    anggaran:['tanggal,pos_anggaran,masuk,keluar','idanggaran,tanggal,pos_anggaran,masuk,keluar,uraian,pj,foto_kwitansi'],
-    jadwal:['tahapan,tgl_mulai,tgl_selesai,status','idjadwal,tahapan,tgl_mulai,tgl_selesai,pj,status,keterangan'],
-    roles:['role,hide,validasi','role,hide,validasi'],
-    desa:['nama,kec,ketua','id,nama,kec,periode,ketua,footer']
+    calon:['idcalon,nourut,nama,panggilan,nik,pendidikan,pekerjaan,visi_misi,foto,status','nourut,nama,pendidikan,status','','','nourut:number,nik:number,visi_misi:textarea'],
+    users:['user,password,role,nik,kk,nama,jk,umur,dusun,rt_rw,tps,disabilitas,status_pilih,jam_hadir,petugas,foto_verif','nama,nik,role,tps,status_pilih','','role:roles:role,tps:tps:kode_tps,dusun:tps:dusun','password:password,nik:number,kk:number,umur:number'],
+    suara:['idsuara,tps,dusun,idcalon,nourut,namacalon,jenis,waktu,petugas,hash','tps,nourut,namacalon,jenis,waktu','','tps:tps:kode_tps,dusun:tps:dusun,idcalon:calon:idcalon','nourut:number'],
+    rekap_tps:['idrekap,tps,dusun,dpt_hadir,suara_sah,suara_tidak_sah,total_surat,sisa_surat,saksi_ok,lokasi,foto_c1,status,waktu','tps,dusun,suara_sah,suara_tidak_sah,status','','tps:tps:kode_tps,dusun:tps:dusun','dpt_hadir:number,suara_sah:number,suara_tidak_sah:number,total_surat:number,sisa_surat:number'],
+    tps:['idtps,kode_tps,dusun,lokasi_tps,ketua_kpps,hp_kpps,target_dpt,koordinat,status','kode_tps,dusun,ketua_kpps,target_dpt,status','','','hp_kpps:tel,target_dpt:number'],
+    saksi:['idsaksi,nama,nik,hp,idcalon,tps,mandat_no,hadir,foto','nama,idcalon,tps,hadir','','idcalon:calon:idcalon,tps:tps:kode_tps','nik:number,hp:tel'],
+    logistik:['idlogistik,nama_barang,tps,jumlah_kirim,jumlah_kembali,kondisi,penerima,waktu,foto','nama_barang,tps,jumlah_kirim,kondisi','','tps:tps:kode_tps','jumlah_kirim:number,jumlah_kembali:number'],
+    pengaduan:['idpengaduan,tanggal,pelapor,hp,tps,kategori,kronologi,bukti_foto,status,tindak_lanjut','tanggal,tps,kategori,status','','tps:tps:kode_tps','tanggal:date,hp:tel,kronologi:textarea,tindak_lanjut:textarea'],
+    anggaran:['idanggaran,tanggal,pos_anggaran,masuk,keluar,uraian,pj,foto_kwitansi','tanggal,pos_anggaran,masuk,keluar','','','tanggal:date,masuk:number,keluar:number,uraian:textarea'],
+    jadwal:['idjadwal,tahapan,tgl_mulai,tgl_selesai,pj,status,keterangan','tahapan,tgl_mulai,tgl_selesai,status','','','tgl_mulai:date,tgl_selesai:date,keterangan:textarea'],
+    roles:['role,hide,validasi','role,hide,validasi','','','hide:textarea,validasi:textarea'],
+    desa:['id,nama,kec,periode,ketua,footer','nama,kec,ketua','','',''],
+    skema:['sheet,kolom,visual,form,datalist,type','sheet,visual,kolom','','','kolom:textarea,visual:textarea,form:textarea,datalist:textarea,type:textarea']
   };
-  const SHS=Object.keys(DB_DEF),COLS={},VIS={},L=localStorage,$=id=>document.getElementById(id),Q=(s,p=document)=>p.querySelector(s),QA=(s,p=D.fb)=>[...p.querySelectorAll(s)];
+  let SHS=Object.keys(DB_DEF),COLS={},VIS={},FORMS={},DLS={},TYPES={},CASCADE={};
+  const L=localStorage,$=id=>document.getElementById(id),Q=(s,p=document)=>p.querySelector(s),QA=(s,p=D.fb)=>[...p.querySelectorAll(s)];
   const D={h:$('h'),q:$('q'),msg:$('msg'),tl:$('tools'),sb:$('sb'),sv:$('sv'),fc:$('fc'),fi:$('fi'),sh:$('sh-sel'),st:$('st-sel'),act:$('act-sel'),fb:$('box-form'),db:$('box-dash'),bb:$('bb'),ls:$('list'),ft:$('ft'),bnft:$('bn-ft'),tp:$('tape'),bn:$('box-nota')};
-  const K={u:L.u||'',cur:'users',v:'dash',idx:null,page:1,sort:0,dir:1,grid:0,conf:null,raw:'',slice:'',bilikIdx:null,df:{tps:'',dusun:''},db:{}};
-  SHS.forEach(s=>{VIS[s]=DB_DEF[s][0].split(',');COLS[s]=DB_DEF[s][1].split(',');K.db[s]=[]});
+  const K={u:L.u||'',cur:'users',v:'dash',idx:null,page:1,sort:0,dir:1,grid:0,conf:null,raw:'',slice:'',bilikIdx:null,pickBilik:0,df:{tps:'',dusun:''},db:{}};
+  const parsePairs=str=>{const m={};String(str||'').split(',').forEach(x=>{const p=x.indexOf(':');if(p>0)m[x.slice(0,p).trim()]=x.slice(p+1).trim()});return m};
+  const seedSkemaRows=()=>Object.entries(DB_DEF).map(([sh,[kolom,visual,form,datalist,type]])=>[sh,kolom,visual,form,datalist,type]);
+  const applySchema=()=>{
+    const defs={},skRows=K.db.skema||[];
+    if(!skRows.length)Object.assign(defs,DB_DEF);
+    else{
+      skRows.forEach(r=>{
+        const t=String(r?.[0]??'').trim().toLowerCase();if(!/^[a-z0-9_]+$/.test(t))return;
+        const is6=r.length>=4||String(r?.[1]??'').includes(',')&&String(r?.[1]??'').split(',').length>=String(r?.[2]??'').split(',').length;
+        const c=String(is6?(r?.[1]??''):(r?.[2]??'')).trim();if(!c)return;
+        const v=String(is6?(r?.[2]??''):(r?.[1]??'')).trim()||c.split(',').slice(0,4).join(',');
+        const f=is6?String(r?.[3]??'').trim():'';
+        const dl=is6?String(r?.[4]??'').trim():(DB_DEF[t]?.[3]||'');
+        const tp=is6?String(r?.[5]??'').trim():(DB_DEF[t]?.[4]||'');
+        defs[t]=[c,v,f,dl,tp];
+      });
+      for(const[t,cfg]of Object.entries(DB_DEF))if(!defs[t])defs[t]=cfg;
+    }
+    SHS=Object.keys(defs);COLS={};VIS={};FORMS={};DLS={};TYPES={};
+    SHS.forEach(s=>{
+      const[c,v,f,dl,tp]=defs[s];
+      COLS[s]=c.split(',').map(x=>x.trim()).filter(Boolean);
+      VIS[s]=v.split(',').map(x=>x.trim()).filter(Boolean);
+      FORMS[s]=f?f.split(',').map(x=>x.trim()).filter(Boolean):[];
+      DLS[s]=parsePairs(dl);
+      TYPES[s]=parsePairs(tp);
+      K.db[s]=K.db[s]||[];
+    });
+    CASCADE=Object.fromEntries(['tps','calon'].map(p=>[p,SHS.filter(s=>s!==p&&s!=='users'&&s!=='suara').flatMap(s=>COLS[s].map((c,i)=>((p==='tps'&&c==='tps')||(p==='calon'&&c==='idcalon'))?[s,i]:null)).filter(Boolean)]));
+    if(D.sh)D.sh.dataset.s='';if(D.st)D.st.dataset.c='';
+  };
+  applySchema();
   let db=null,syncing=0,needSync=0,stmr=null,scStr=null,scTmr=null,seq=0,regMode=0,closingNota=0,_dl=$('_ac'),_k='',_full=0,_sig='';
   const _ac=new Map(),clearAcCache=()=>(_ac.clear(),_dl&&(_dl.textContent=''),_k='',_full=0);
   const resolveRef=col=>col==='idcalon'?'calon':(col==='tps'||col==='dusun')?'tps':col==='role'?'roles':'';
   const S=(v,l)=>{const s=String(v??'').trim();return l?s.toLowerCase():s},N=v=>{const n=parseFloat(String(v??'').replace(/[^\d.-]/g,''));return isFinite(n)&&n>0?n:0};
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  const IMG_RE=/^(https?:\/\/|data:(image|application|text)\/[a-zA-Z0-9.\-_+]+;base64,)/i,PIC_RE=/foto|bukti/i,LONG_RE=/visi_misi|kronologi|uraian|tindak_lanjut|keterangan|hide|validasi/i;
+  const IMG_RE=/^(https?:\/\/|data:(image|application|text)\/[a-zA-Z0-9.\-_+]+;base64,)/i,PIC_RE=/foto|bukti/i;
   const dl=(c,f,m='text/plain;charset=utf-8')=>{const u=URL.createObjectURL(new Blob([c],{type:m})),a=Object.assign(document.createElement('a'),{href:u,download:f});document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},300)};
   const ci=(s,k)=>(COLS[s]||[]).indexOf(k),cv=(r,s,k)=>{const i=ci(s,k);return r&&i>-1&&r[i]!==undefined?String(r[i]):''};
   const gid=(p=K.cur.slice(0,2).toUpperCase()+'-')=>p+Date.now().toString(36).slice(-4).toUpperCase()+(++seq).toString(36).padStart(2,'0').slice(-2).toUpperCase()+Math.random().toString(36).slice(2,4).toUpperCase();
   const fmt=n=>N(n).toLocaleString('id-ID'),today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10),now=()=>new Date().toTimeString().slice(0,8);
   const msg=t=>{D.msg.hidden=!t;D.msg.textContent=t||''};
-  const go=(v,idx=null)=>{if(D.q.value.trim()){D.q.value='';K.page=1}K.v=v;K.idx=idx;K.conf=null;render()};
+  const go=(v,idx=null)=>{if(D.q.value.trim()){D.q.value='';K.page=1}if(v!=='list')K.pickBilik=0;K.v=v;K.idx=idx;K.conf=null;render()};
   const setTheme=t=>{document.documentElement.dataset.theme=t};
   const askConf=(k,t,r=0)=>{if(K.conf===k)return 1;K.conf=k;r?render():msg(t);return 0};
   const desa=()=>{const r=K.db.desa?.[0]||[];return Object.fromEntries(['nama','kec','ketua','footer'].map(k=>[k,cv(r,'desa',k)||DESA[k]]))};
-  const CASCADE=Object.fromEntries(['tps','calon'].map(p=>[p,SHS.filter(s=>s!==p&&s!=='users'&&s!=='suara').flatMap(s=>COLS[s].map((c,i)=>((p==='tps'&&c==='tps')||(p==='calon'&&c==='idcalon'))?[s,i]:null)).filter(Boolean)]));
 
   const idb=(st,m,fn,fb=null)=>new Promise(res=>{if(!db)return res(fb);try{const tx=db.transaction(st,m),r=fn(tx.objectStore(st));if(!r){tx.oncomplete=()=>res(1);tx.onerror=()=>res(fb);return}r.onsuccess=()=>res(r.result??fb);r.onerror=()=>res(fb)}catch{res(fb)}});
   const save=(r,tn=K.cur,y=2)=>{idb('mut','readwrite',s=>s.put({i:`${Date.now().toString(36).padStart(9,'0')}_${(++seq).toString(36).padStart(5,'0')}`,tn,y,r:r.slice()}));clearTimeout(stmr);stmr=setTimeout(()=>syn(),150)};
+  const resetPemilihBySuara=sr=>{
+    if(!sr||!K.db.users?.length)return;
+    const tps=S(cv(sr,'suara','tps'),1),dus=S(cv(sr,'suara','dusun'),1),jam=S(cv(sr,'suara','waktu'),1),pet=S(cv(sr,'suara','petugas'),1);
+    const ciSt=ci('users','status_pilih'),ciJm=ci('users','jam_hadir'),ciPt=ci('users','petugas'),ciRl=ci('users','role');
+    const cands=K.db.users.filter(u=>S(u[ciRl]||'pemilih',1)==='pemilih'&&S(u[ciSt],1)==='sudah'&&(!tps||S(cv(u,'users','tps'),1)===tps)&&(!dus||S(cv(u,'users','dusun'),1)===dus));
+    let u=cands.find(x=>S(x[0],1)===pet||S(cv(x,'users','nik'),1)===pet);
+    if(!u&&jam)u=cands.find(x=>{const j=S(x[ciJm],1);return j&&(j===jam||j.slice(0,5)===jam.slice(0,5))});
+    if(!u&&cands.length===1)u=cands[0];
+    if(u){u[ciSt]='belum';if(ciJm!==-1)u[ciJm]='';if(ciPt!==-1)u[ciPt]='';save(u,'users',1)}
+  };
   const delRow=(tn,row,seen=new Set())=>{
     const id=S(row?.[0],1);if(!id||seen.has(`${tn}\x1f${id}`))return;
     seen.add(`${tn}\x1f${id}`);
+    if(tn==='suara')resetPemilihBySuara(row);
     K.db[tn]=(K.db[tn]||[]).filter(r=>r!==row);
     save(row,tn,0);
     const refs=CASCADE[tn];if(!refs?.length)return;
@@ -72,29 +115,42 @@
     if(tn==='tps'){const kc=S(cv(row,'tps','kode_tps'),1);if(kc)keys.add(kc)}
     refs.forEach(([cSh,cIdx])=>{(K.db[cSh]||[]).filter(cr=>{const v=S(cr[cIdx],1);return v&&keys.has(v)}).forEach(cr=>delRow(cSh,cr,seen))});
   };
-  const persist=()=>{clearAcCache();try{L.sp_st=JSON.stringify({cur:K.cur,u:K.u,grid:K.grid,df:K.df});idb('kv','readwrite',s=>s.put(K.db,'mat'))}catch{}};
+  const persist=()=>{applySchema();clearAcCache();try{L.sp_st=JSON.stringify({cur:K.cur,u:K.u,grid:K.grid,df:K.df});idb('kv','readwrite',s=>s.put(K.db,'mat'))}catch{}};
   const dedupMut=q=>{const m=new Map();for(const x of q){const k=`${x.tn}\x1f${S(x.r?.[0],1)}`,p=m.get(k);if(!p){m.set(k,{...x,r:x.r.slice()});continue}if(x.y===0){p.y===2?m.delete(k):(p.y=0,p.r=x.r.slice())}else if(p.y!==0){if(x.y===2)p.y=2;p.r=x.r.slice()}}return[...m.values()]};
   async function req(p={}){
     p.u=L.u||K.u||'admin';
-    for(const[u,ct]of[[API.d1,'application/json'],[API.gas,'text/plain;charset=utf-8']]){
+    for(const[u,ct,tag]of[[API.d1,'application/json','d1'],[API.gas,'text/plain;charset=utf-8','gas']]){
       if(!u)continue;
-      try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':ct},body:JSON.stringify(p),signal:AbortSignal.timeout?.(15e3)});const j=await r.json();if(j?.ok)return j}catch{}
+      try{
+        const r=await fetch(u,{method:'POST',headers:{'Content-Type':ct},body:JSON.stringify(p),signal:AbortSignal.timeout?.(tag==='d1'?2500:15e3)});
+        const j=await r.json();
+        if(j?.ok)return{...j,_via:tag};
+      }catch{}
     }
     return{ok:0};
   }
   async function syn(force=0){
     if((!API.d1&&!API.gas)||!navigator.onLine||!db)return 0;
     if(syncing){needSync=Math.max(needSync,force?2:1);return 0}
-    syncing=1;msg('sinkronisasi...');let ok=0;
+    syncing=1;
     try{
       if(force)L.vs='[]';
       const ver=JSON.parse(L.vs||'[]');let q=await idb('mut','readonly',s=>s.getAll(),[]);
       if(q.length){
         q.sort((a,b)=>a.i<b.i?-1:a.i>b.i?1:0);
         const batch=dedupMut(q);
-        if(batch.length){const pr=await req({a:'push',m:batch,tn:SHS,cols:COLS,gasUrl:API.gas});if(!pr.ok)throw 0}
+        if(batch.length){
+          const pr=await req({a:'push',m:batch,tn:SHS,cols:COLS,gasUrl:API.gas});
+          if(!pr.ok)throw 0;
+          if(pr._via==='gas'&&API.d1)L.d1_dirty='1';
+        }
         await idb('mut','readwrite',s=>{q.forEach(x=>s.delete(x.i))});
         q=await idb('mut','readonly',s=>s.getAll(),[]);
+      }
+      if(L.d1_dirty&&API.d1){
+        const seedMuts=SHS.flatMap(tn=>(K.db[tn]||[]).map(r=>({tn,y:2,r})));
+        const h=await req({a:'push',m:seedMuts,tn:SHS,cols:COLS,gasUrl:''});
+        if(h._via==='d1')delete L.d1_dirty;
       }
       let m=force?await req({a:'sync_gas',tn:SHS,cols:COLS,gasUrl:API.gas}):null;
       if(!m?.v)m=await req({a:'manifest',tn:SHS,cols:COLS});
@@ -104,10 +160,8 @@
         const b=await req({a:'pull_batch',reqs:pull,tn:SHS,cols:COLS});
         if(b.ok&&b.results){b.results.forEach(x=>{const n=SHS[x?.t];if(n&&x?.v){ver[x.t]=x.v;K.db[n]=x.r||[]}});L.vs=JSON.stringify(ver);persist();if(K.u&&K.idx===null&&K.v!=='edit')render()}
       }
-      ok=1;
     }catch{}
     syncing=0;const nx=needSync;needSync=0;if(nx)setTimeout(()=>syn(nx===2),0);
-    msg(ok?'':'mode offline (tersimpan lokal)');return ok;
   }
 
   const uObj=()=>K.u?K.db.users?.find(r=>S(r[0],1)===S(K.u,1)||S(cv(r,'users','nik'),1)===S(K.u,1)):null;
@@ -131,8 +185,8 @@
       const[tSh,col]=target.includes('.')?target.split('.'):[sh,target];
       if(S(tSh,1)!==S(sh,1))continue;
       const val=cv(row,sh,col);
-      if(rule==='req'&&!S(val))return`Kolom ${col} wajib diisi`;
-      if(rule.startsWith('min')&&N(val)<N(rule.slice(3)))return`Kolom ${col} minimal ${rule.slice(3)}`;
+      if(rule==='req'&&!S(val))return`${col} wajib diisi`;
+      if(rule.startsWith('min')&&N(val)<N(rule.slice(3)))return`${col} min ${rule.slice(3)}`;
     }
     return'';
   };
@@ -142,20 +196,21 @@
     if(bs.length<3&&!sel)return p.insertAdjacentHTML('beforeend',`<button data-a="${esc(a)}" ${ex}>${esc(txt)}</button>`);
     if(sel)return sel.insertAdjacentHTML('beforeend',`<option value="${esc(a)}" ${ex}>${esc(txt)}</option>`);
     const b3=bs[2],m3=b3.getAttribute('data-cam')?'data-cam="1"':'';b3.remove();
-    p.insertAdjacentHTML('beforeend',`<select data-a="enum"><option value="" disabled selected>⋯ lainnya</option><option value="${esc(b3.dataset.a)}" ${m3}>${esc(b3.textContent)}</option><option value="${esc(a)}" ${ex}>${esc(txt)}</option></select>`);
+    p.insertAdjacentHTML('beforeend',`<select data-a="enum"><option value="" disabled selected>Lainnya</option><option value="${esc(b3.dataset.a)}" ${m3}>${esc(b3.textContent)}</option><option value="${esc(a)}" ${ex}>${esc(txt)}</option></select>`);
   };
   const inpBox=(tag,attrs,val='')=>`<div><${tag} ${attrs}>${tag==='textarea'?val:''}</${tag}><div></div></div>`;
+  const pwBox=attrs=>`<div><div class="pw-w"><input type="password" ${attrs}><button type="button" data-a="tpw" aria-label="Lihat">👁</button></div><div></div></div>`;
   const readForm=cs=>{const row=new Array(cs.length).fill('');QA('[data-col]').forEach(i=>{const j=cs.indexOf(i.dataset.col);if(j!==-1)row[j]=S(i.value)});return row};
   const hint=(inp,txt)=>{if(!inp)return;const c=inp.dataset.col||'',v=S(inp.value),b=inp.nextElementSibling;if(b?.tagName==='DIV')txt!==undefined?b.textContent=txt:c!=='nik'&&(b.innerHTML=v&&(PIC_RE.test(c)||IMG_RE.test(v))?`<img src="${esc(v)}" width="160" onerror="this.remove()">`:'')};
 
   const stopScan=()=>{clearInterval(scTmr);scTmr=null;scStr?.getTracks().forEach(t=>t.stop());scStr=null;D.sv.srcObject=null;D.sb.hidden=1};
   const startScan=()=>{
     if(scStr)return stopScan();
-    if(!('BarcodeDetector' in window))return msg('Browser tidak mendukung scanner kamera');
+    if(!('BarcodeDetector' in window))return msg('Kamera tidak didukung');
     const det=new BarcodeDetector({formats:['qr_code','code_128','code_39','ean_13']});
     navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(s=>{
       scStr=s;D.sv.srcObject=s;D.sv.play();D.sb.hidden=0;
-      scTmr=setInterval(async()=>{try{const cs=await det.detect(D.sv);if(cs?.length){const raw=S(cs[0].rawValue);stopScan();const di=(K.db.users||[]).findIndex(r=>S(cv(r,'users','nik'),1)===S(raw,1)||S(r[0],1)===S(raw,1));if(di!==-1){K.cur='users';go('form',di);msg('Ditemukan: '+cv(K.db.users[di],'users','nama'))}else{D.q.value=raw;K.page=1;render()}}}catch{}},250);
+      scTmr=setInterval(async()=>{try{const cs=await det.detect(D.sv);if(cs?.length){const raw=S(cs[0].rawValue);stopScan();const di=(K.db.users||[]).findIndex(r=>S(cv(r,'users','nik'),1)===S(raw,1)||S(r[0],1)===S(raw,1));if(di!==-1){K.cur='users';go('form',di)}else{D.q.value=raw;K.page=1;render()}}}catch{}},250);
     }).catch(()=>msg('Izin kamera ditolak'));
   };
 
@@ -199,7 +254,6 @@
 
   async function fetchDukcapil(nik){
     const clean=String(nik||'').replace(/\D/g,''),ni=Q('[data-col="nik"]',D.fb);if(clean.length!==16)return;
-    hint(ni,'Memverifikasi NIK...');
     let d=null;
     if(API.dukcapil)try{const r=await fetch(API.dukcapil,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nik:clean}),signal:AbortSignal.timeout?.(8e3)});const j=await r.json();if(j?.ok&&j.data)d=j.data}catch{}
     if(!d){const u=(K.db.users||[]).find(r=>cv(r,'users','nik')===clean);if(u)d=Object.fromEntries(['kk','nama','jk','umur','dusun','rt_rw','tps','disabilitas'].map(k=>[k,cv(u,'users',k)]))}
@@ -208,14 +262,14 @@
       const yr=(yy<=new Date().getFullYear()%100?2e3:1900)+yy,age=Math.floor((Date.now()-new Date(yr,mm-1,dd))/315576e5);
       if(dd>=1&&dd<=31&&mm>=1&&mm<=12&&age>=17&&age<120)d={jk,umur:String(age),tps:K.db.tps?.[0]?cv(K.db.tps[0],'tps','kode_tps'):'TPS-01',dusun:K.db.tps?.[0]?cv(K.db.tps[0],'tps','dusun'):'Dusun Krajan'};
     }
-    if(!d)return hint(ni,'Format NIK tidak valid');
+    if(!d)return hint(ni,'NIK tidak valid');
     for(const[k,v]of Object.entries(d)){const el=Q(`[data-col="${k}"]`,D.fb);if(el&&v&&!el.value)el.value=v}
-    hint(ni,d.nama?`Terverifikasi: ${d.nama}`:`KTP Valid (${d.jk==='P'?'Perempuan':'Laki-laki'}, ${d.umur} th)`);
+    hint(ni,d.nama||`Valid (${d.jk}/${d.umur}th)`);
   }
 
   const showBukti=r=>{
     const ds=desa();
-    K.raw=`${ds.nama}\nBUKTI PENGGUNAAN HAK PILIH\n================================\nNama  : ${cv(r,'users','nama')||r[0]}\nNIK   : ${cv(r,'users','nik')||'-'}\nDusun : ${cv(r,'users','dusun')||'-'}\nTPS   : ${cv(r,'users','tps')||'-'}\nWaktu : ${cv(r,'users','jam_hadir')||now()}\nStatus: SAH / TELAH MEMILIH\n================================\nTerima kasih atas partisipasi Anda`;
+    K.raw=`${ds.nama}\nBUKTI HAK PILIH\n================================\nNama  : ${cv(r,'users','nama')||r[0]}\nNIK   : ${cv(r,'users','nik')||'-'}\nDusun : ${cv(r,'users','dusun')||'-'}\nTPS   : ${cv(r,'users','tps')||'-'}\nWaktu : ${cv(r,'users','jam_hadir')||now()}\nStatus: SAH`;
     go('nota');
   };
 
@@ -236,9 +290,9 @@
       D.h.hidden=D.tl.hidden=D.db.hidden=D.ls.hidden=D.bb.hidden=1;D.fb.hidden=0;
       const ds=desa();
       D.fb.innerHTML=regMode
-        ?`<h3>PENDAFTARAN PEMILIH BARU — ${esc(ds.nama)}</h3>${['user|Username Login','password|Password','nik|NIK (16 Digit - Auto Isi KTP)','kk|Nomor KK','nama|Nama Lengkap','jk|Jenis Kelamin (L/P)','umur|Umur (Min 17)','dusun|Dusun','rt_rw|RT/RW (001/001)','tps|Kode TPS (TPS-01)','disabilitas|Disabilitas (Tidak/Lansia/Fisik)'].map(x=>{const[c,p]=x.split('|');return inpBox('input',`data-col="${c}" placeholder="${p}"${c==='password'?' type="password"':''}`)}).join('')}`
-        :`<h3>LOGIN SISTEM PILKADES — ${esc(ds.nama)}</h3>${inpBox('input','data-f="user" placeholder="Username / NIK Pemilih"')}${inpBox('input','type="password" data-f="password" placeholder="Password"')}`;
-      regMode?(addBtn('reg','Daftar & Masuk'),addBtn('t-reg','< Kembali ke Login')):(addBtn('login','Masuk'),addBtn('t-reg','Daftar Pemilih Baru'),addBtn('bypass','Demo Admin'));
+        ?`<h3>PENDAFTARAN — ${esc(ds.nama)}</h3>${['user|Nama Pengguna','password|Kata Sandi','nik|NIK (16 Digit)','kk|Nomor KK','nama|Nama Lengkap','jk|Jenis Kelamin (L/P)','umur|Umur','dusun|Dusun','rt_rw|RT/RW','tps|Kode TPS','disabilitas|Disabilitas'].map(x=>{const[c,lb]=x.split('|');return c==='password'?pwBox(`data-col="${c}" placeholder="${lb}"`):inpBox('input',`data-col="${c}" placeholder="${lb}"${c==='tps'?' data-ac="tps:kode_tps"':''}`)}).join('')}`
+        :`<h3>MASUK — ${esc(ds.nama)}</h3>${inpBox('input','data-f="user" placeholder="Nama Pengguna / NIK"')}${pwBox('data-f="password" placeholder="Kata Sandi"')}`;
+      regMode?(addBtn('reg','Daftar'),addBtn('t-reg','< Masuk')):(addBtn('login','Masuk'),addBtn('t-reg','Daftar Baru'),addBtn('bypass','Admin Demo'));
       return;
     }
 
@@ -256,61 +310,62 @@
 
     const nav=(p=D.ft)=>{
       if(role()==='pemilih')return addBtn('logout','Keluar',K.cur,'',p);
-      if(m!=='dash')addBtn('v-dash','Real Count',K.cur,'',p);
-      if(K.cur!=='users'||m==='dash')addBtn('v-dpt','Users & DPT',K.cur,'',p);
-      if(K.cur!=='calon'||m==='dash')addBtn('v-calon','Calon',K.cur,'',p);
-      if(m!=='nota')addBtn('cetak-ba','C1',K.cur,'',p);
+      if(m!=='dash')addBtn('v-dash','Hitung Cepat',K.cur,'',p);
+      if(m!=='nota')addBtn('cetak-ba','Rekap C1',K.cur,'',p);
     };
 
     if(m==='menu'){
       addBtn('back','< Kembali');
       addBtn('theme',L.theme==='dark'?'Terang':'Gelap');
-      addBtn('demo','Simulasi');addBtn('reset','Reset DB');addBtn('logout','Keluar');
+      addBtn('demo','Simulasi');addBtn('reset','Atur Ulang');addBtn('logout','Keluar');
     }else if(m==='dash'){
       msg();
       const tps=[...new Set((K.db.tps||[]).map(t=>cv(t,'tps','kode_tps')).filter(Boolean))],st=stats();
       const bars=st.calon.map(c=>{const v=st.vm.get(S(cv(c,'calon','idcalon')||c[0],1))||0,p=st.tot?((v/st.tot)*100).toFixed(1):'0.0';return`<p><b>No.${esc(cv(c,'calon','nourut'))} ${esc(cv(c,'calon','nama'))}</b> — ${fmt(v)} (${p}%)<br><progress max="100" value="${p}"></progress></p>`});
-      bars.push(`<p><b>Golput / Tidak Sah</b> — ${fmt(st.batal)} (${st.golputPct}%)<br><progress max="100" value="${st.golputPct}"></progress></p>`);
-      let h=`<div><select data-df="tps"><option value="">Semua TPS</option>${tps.map(t=>`<option value="${esc(t)}"${K.df.tps===t?' selected':''}>${esc(t)}</option>`).join('')}</select><input placeholder="Filter Dusun..." data-df="dusun" data-ac="tps:dusun" value="${esc(K.df.dusun)}"></div>`+
+      bars.push(`<p><b>Golput</b> — ${fmt(st.batal)} (${st.golputPct}%)<br><progress max="100" value="${st.golputPct}"></progress></p>`);
+      let h=`<div><select data-df="tps"><option value="">Semua TPS</option>${tps.map(t=>`<option value="${esc(t)}"${K.df.tps===t?' selected':''}>${esc(t)}</option>`).join('')}</select><input placeholder="Dusun..." data-df="dusun" value="${esc(K.df.dusun)}"></div>`+
         `<div>${bars.join('')}</div>`;
-      [['Total DPT',fmt(st.dpt)+' jiwa','users',''],['Sudah Memilih',fmt(st.sdh)+' jiwa','users','sudah'],['Belum Memilih',fmt(st.blm)+' jiwa','users','belum'],['Partisipasi',st.part+'%','users',''],
-       ['Suara Sah',fmt(st.sah),'suara','sah'],['Golput / Tidak Sah',`${fmt(st.batal)} (${st.golputPct}%)`,'suara','tidak_sah'],['Calon Kades',st.calon.length+' kandidat','calon',''],['TPS',`${st.tpsIn}/${st.totTps||'-'} TPS`,'tps',''],
-       ['Saksi',fmt((K.db.saksi||[]).length)+' org','saksi',''],['Disabilitas',fmt(st.dis)+' jiwa','users','disabilitas'],['Pengaduan',fmt((K.db.pengaduan||[]).length)+' lap','pengaduan',''],['Saldo Kas','Rp '+fmt(st.saldo),'anggaran','']
+      [['Total DPT',fmt(st.dpt),'users',''],['Sudah Memilih',fmt(st.sdh),'users','sudah'],['Belum Memilih',fmt(st.blm),'users','belum'],['Partisipasi',st.part+'%','users',''],
+       ['Suara Sah',fmt(st.sah),'suara','sah'],['Golput',fmt(st.batal),'suara','tidak_sah'],['Calon',st.calon.length,'calon',''],['TPS',`${st.tpsIn}/${st.totTps||'-'}`,'tps',''],
+       ['Saksi',fmt((K.db.saksi||[]).length),'saksi',''],['Disabilitas',fmt(st.dis),'users','disabilitas'],['Pengaduan',fmt((K.db.pengaduan||[]).length),'pengaduan',''],['Saldo Kas','Rp '+fmt(st.saldo),'anggaran','']
       ].forEach(([l,v,s,sl])=>{if(can(s))h+=`<button data-a="nav" data-s="${s}" data-slice="${sl}">${l}: <b>${v}</b></button>`});
-      D.db.innerHTML=h;addBtn('df-clr','Reset Filter');nav();
+      D.db.innerHTML=h;addBtn('v-bilik','Bilik Suara','users');nav();
     }else if(m==='bilik'){
       msg();
       const ur=K.bilikIdx!==null?K.db.users?.[K.bilikIdx]:null;if(!ur)return go('dash');
       const tps=cv(ur,'users','tps')||uTps()||'TPS-01',calon=(K.db.calon||[]).filter(c=>S(cv(c,'calon','status'),1)!=='gugur').sort((a,b)=>N(cv(a,'calon','nourut'))-N(cv(b,'calon','nourut')));
-      D.bb.innerHTML=`<div><h3>BILIK SUARA ELEKTRONIK PILKADES</h3><small>${esc(desa().nama)} | TPS: <b>${esc(tps)}</b></small><br><b>Pemilih: ${esc(cv(ur,'users','nama')||ur[0])} (${esc(cv(ur,'users','nik')||'-')})</b></div>`+
-        calon.map((c,i)=>{const id=cv(c,'calon','idcalon')||c[0],no=cv(c,'calon','nourut')||(i+1),nm=cv(c,'calon','nama'),pg=cv(c,'calon','panggilan'),ft=IMG_RE.test(cv(c,'calon','foto'))?cv(c,'calon','foto'):'';return`<div><h4>NO. ${esc(no)}</h4>${ft?`<img src="${esc(ft)}" width="140" onerror="this.remove()"><br>`:''}<b>${esc(nm)}</b>${pg?` <small>(${esc(pg)})</small>`:''}<br><button data-a="cast" data-id="${esc(id)}">${K.conf===`v-${id}`?'KONFIRMASI COBLOS':`COBLOS NO. ${esc(no)}`}</button></div>`}).join('')+
-        `<div><h4>GOLPUT / TIDAK SAH</h4><small>Tidak memilih / kosong</small><br><button data-a="cast" data-id="BATAL">${K.conf==='v-BATAL'?'KONFIRMASI GOLPUT':'PILIH GOLPUT'}</button></div>`;
+      D.bb.innerHTML=`<div><h3>BILIK SUARA — ${esc(tps)}</h3><b>${esc(cv(ur,'users','nama')||ur[0])} (${esc(cv(ur,'users','nik')||'-')})</b></div>`+
+        calon.map((c,i)=>{const id=cv(c,'calon','idcalon')||c[0],no=cv(c,'calon','nourut')||(i+1),nm=cv(c,'calon','nama'),pg=cv(c,'calon','panggilan'),ft=IMG_RE.test(cv(c,'calon','foto'))?cv(c,'calon','foto'):'';return`<div><h4>NO. ${esc(no)}</h4>${ft?`<img src="${esc(ft)}" width="140" onerror="this.remove()"><br>`:''}<b>${esc(nm)}</b>${pg?` <small>(${esc(pg)})</small>`:''}<br><button data-a="cast" data-id="${esc(id)}">${K.conf===`v-${id}`?'KONFIRMASI':`COBLOS ${esc(no)}`}</button></div>`}).join('')+
+        `<div><h4>GOLPUT</h4><button data-a="cast" data-id="BATAL">${K.conf==='v-BATAL'?'KONFIRMASI':'GOLPUT'}</button></div>`;
       role()!=='pemilih'?addBtn('back','< Kembali'):addBtn('logout','Keluar');
-      if(K.conf?.startsWith('v-'))addBtn('cancel-vote','Batal Pilih');
+      if(K.conf?.startsWith('v-'))addBtn('cancel-vote','Batal');
     }else if(m==='nota'){
       msg();D.tp.textContent=K.raw;if(!D.bn.open)D.bn.showModal();
       if(role()!=='pemilih')addBtn('back','< Kembali',K.cur,'',D.bnft);
-      addBtn('rawbt','RawBT',K.cur,'',D.bnft);addBtn('jpg','Unduh PNG',K.cur,'',D.bnft);addBtn('print','Print',K.cur,'',D.bnft);nav(D.bnft);
+      addBtn('rawbt','RawBT',K.cur,'',D.bnft);addBtn('jpg','Gambar',K.cur,'',D.bnft);addBtn('print','Cetak',K.cur,'',D.bnft);nav(D.bnft);
     }else if(m==='form'){
-      const row=K.idx>=0?K.db[K.cur][K.idx]||[]:[];
-      D.fb.innerHTML=`<h3>FORM ${esc(K.cur.toUpperCase())}</h3>${cs.filter(c=>can(c,K.cur)).map(col=>{
-        let v=K.idx===-1&&cs.indexOf(col)===0?gid():(row[cs.indexOf(col)]??'');
+      const row=K.idx>=0?K.db[K.cur][K.idx]||[]:[],fCols=FORMS[K.cur]?.length?FORMS[K.cur].filter(c=>cs.includes(c)):cs,dlMap=DLS[K.cur]||{},tpMap=TYPES[K.cur]||{};
+      D.fb.innerHTML=`<h3>${esc(K.cur.toUpperCase())}</h3>${fCols.filter(c=>can(c,K.cur)).map(col=>{
+        let v=K.idx===-1&&cs.indexOf(col)===0&&K.cur!=='skema'?gid():(row[cs.indexOf(col)]??'');
         if(K.idx===-1&&!v)/tanggal|tgl_/i.test(col)?v=today():/waktu|jam/i.test(col)?v=now():/petugas|user/i.test(col)?v=K.u:col==='status_pilih'?v='belum':col==='status'?v='aktif':col==='role'?v='pemilih':0;
-        const lg=LONG_RE.test(col);
-        return inpBox(lg?'textarea':'input',`${/tanggal|tgl_/i.test(col)?'type="date" ':''}placeholder="${esc(col)}"${lg?'':` value="${esc(v)}"`} data-col="${esc(col)}"`,lg?esc(v):'');
+        const tp=(tpMap[col]||'').toLowerCase(),lg=tp==='textarea';
+        if(tp==='password'||(!tp&&col==='password'))return pwBox(`placeholder="${esc(col)}" value="${esc(v)}" data-col="${esc(col)}"`);
+        const tAttr=!lg&&tp&&/^(text|number|date|tel|url|email|time|datetime-local)$/.test(tp)?`type="${tp}" `:'';
+        const acAttr=dlMap[col]?` data-ac="${esc(dlMap[col])}"`:'';
+        return inpBox(lg?'textarea':'input',`${tAttr}placeholder="${esc(col)}"${lg?'':` value="${esc(v)}"`} data-col="${esc(col)}"${acAttr}`,lg?esc(v):'');
       }).join('')}`;
       QA('[data-col]').forEach(el=>hint(el));
       addBtn('back','< Kembali');addBtn('save','Simpan');
-      if(K.idx>=0)addBtn('dup','Dup');
+      if(K.idx>=0)addBtn('dup','Salin');
       if(K.cur==='users'&&K.idx>=0&&S(cv(row,'users','role')||'pemilih',1)==='pemilih'){
-        S(cv(row,'users','status_pilih'),1)!=='sudah'?(addBtn('verif','Verifikasi'),addBtn('to-bilik','Bilik Suara')):addBtn('bukti','Bukti Pilih');
+        S(cv(row,'users','status_pilih'),1)!=='sudah'?addBtn('to-bilik','Bilik Suara'):addBtn('bukti','Bukti');
       }
       if(cs.some(k=>PIC_RE.test(k))){addBtn('file','Kamera',K.cur,'data-cam="1"');addBtn('file','Galeri')}
-      if(cs.some(k=>/lokasi|koordinat/i.test(k)))addBtn('gps','GPS');
-      if(K.idx>=0)addBtn('del',K.conf==='del'?'Yakin Hapus?':'Hapus');
+      if(cs.some(k=>/lokasi|koordinat/i.test(k)))addBtn('gps','Lokasi');
+      if(K.idx>=0)addBtn('del',K.conf==='del'?'Konfirmasi Hapus':'Hapus');
       nav();
     }else{
-      msg();
+      if(K.pickBilik&&K.cur==='users')msg('Pilih pemilih untuk Bilik Suara');else msg();
       const rows=K.db[K.cur]||[],res=matched();
       if(K.sort>0&&K.sort<=cs.length){const c2=K.sort-1;res.sort((a,b)=>String(rows[a]?.[c2]||'').localeCompare(String(rows[b]?.[c2]||''),undefined,{numeric:1})*K.dir)}
       else if(K.dir===-1)res.reverse();
@@ -324,9 +379,9 @@
         }
         D.ls.appendChild(el);
       }
-      if(!res.length&&m!=='edit')D.ls.innerHTML='<div>Data kosong. Klik <b>+add</b> atau <b>aksi -> isi data simulasi</b>.</div>';
-      m==='edit'?(addBtn('back','< Batal'),addBtn('s-bulk','Simpan Semua')):nav();
-      if(lim<res.length)addBtn('more',`Muat Lagi (${res.length-lim})`);
+      if(!res.length&&m!=='edit')D.ls.innerHTML='<div>Kosong</div>';
+      m==='edit'?(addBtn('back','< Batal'),addBtn('s-bulk','Simpan')):nav();
+      if(lim<res.length)addBtn('more',`+${res.length-lim}`);
     }
   }
 
@@ -348,8 +403,10 @@
       saksi:[['SK01','Ujang Hermawan','3601011212900001','081311112222','CL01','TPS-01','MND-01','hadir','']],
       logistik:[['LG01','Kotak Suara Aluminium','TPS-01','2','2','Baik','Budi Santoso','06:30:00','']],
       anggaran:[['AG01',today(),'Hibah APBDes','50000000','0','Dana Pilkades','Bendahara','']],
-      jadwal:[['JD01','Pemungutan Suara',today(),today(),'KPPS','berlangsung','07.00 - 13.00 WIB']]
+      jadwal:[['JD01','Pemungutan Suara',today(),today(),'KPPS','berlangsung','07.00 - 13.00 WIB']],
+      skema:seedSkemaRows()
     });
+    applySchema();
     SHS.forEach(s=>K.db[s].forEach(r=>save(r,s,2)));
     persist();
   };
@@ -357,68 +414,73 @@
   const act={
     closemsg:()=>{K.conf=null;msg();render()},grid:()=>{K.grid=K.grid?0:1;persist();render()},dir:()=>{K.dir=-K.dir;K.page=1;render()},more:()=>{K.page++;render()},
     refresh:()=>{syn(1);render()},scan:startScan,'stop-scan':stopScan,print:()=>print(),'cancel-vote':()=>act.closemsg(),
-    logout:()=>{stopScan();K.u=L.u='';K.slice='';K.bilikIdx=null;regMode=0;persist();render()},
+    logout:()=>{stopScan();K.u=L.u='';K.slice='';K.bilikIdx=null;K.pickBilik=0;regMode=0;persist();render()},
     file:b=>{b.dataset.cam?D.fc.setAttribute('capture','environment'):D.fc.removeAttribute('capture');D.fc.click()},
-    'df-clr':()=>{K.df={tps:'',dusun:''};persist();render()},
-    'v-dash':()=>{K.slice='';K.bilikIdx=null;go('dash')},'v-dpt':()=>{K.cur='users';K.grid=0;K.slice='';go('list')},
-    'v-calon':()=>{K.cur='calon';K.grid=1;K.slice='';go('list')},
+    'v-dash':()=>{K.slice='';K.bilikIdx=null;go('dash')},
+    'v-bilik':()=>{K.cur='users';K.grid=0;K.slice='belum';K.page=1;K.pickBilik=1;go('list')},
     nav:b=>{K.cur=b.dataset.s;K.grid=K.cur==='calon'?1:0;K.page=1;K.slice=b.dataset.slice||'';go('list')},
     add:()=>{if(can('add',K.cur))go('form',-1)},menu:()=>{K.v=K.v==='menu'?'dash':'menu';D.q.value='';render()},
     theme:()=>{L.theme=L.theme==='dark'?'light':'dark';setTheme(L.theme);render()},
-    demo:()=>{seed();go('dash');msg('Data simulasi dimuat!')},'t-reg':()=>{regMode=regMode?0:1;msg();render()},
+    demo:()=>{seed();go('dash')},'t-reg':()=>{regMode=regMode?0:1;msg();render()},
+    tpw:b=>{const i=b.previousElementSibling;if(i){const s=i.type==='password';i.type=s?'text':'password';b.textContent=s?'🙈':'👁'}},
     login:()=>{
       const u=S(Q('[data-f="user"]',D.fb)?.value,1),p=S(Q('[data-f="password"]',D.fb)?.value);
-      if(!u)return msg('Username / NIK wajib diisi');
+      if(!u)return msg('Nama Pengguna / NIK wajib diisi');
       const f=K.db.users?.find(r=>S(r[0],1)===u||S(cv(r,'users','nik'),1)===u);
-      if(f){const pw=cv(f,'users','password');if(pw&&pw!==p)return msg('Password salah');K.u=L.u=f[0]}
+      if(f){const pw=cv(f,'users','password');if(pw&&pw!==p)return msg('Kata sandi salah');K.u=L.u=f[0]}
       else if(!K.db.users?.length&&u==='admin'){const a=new Array(COLS.users.length).fill('');a[0]='admin';a[1]='admin';a[2]='admin';K.db.users=[a];save(a,'users',2);K.u=L.u='admin'}
-      else return msg('Akun tidak ditemukan. Silakan Daftar Pemilih Baru.');
+      else return msg('Akun tidak ditemukan');
       persist();msg();role()==='pemilih'?masukBilik(K.u):go('dash');
     },
     reg:()=>{
       const d=Object.fromEntries(QA('[data-col]').map(i=>[i.dataset.col,S(i.value)]));
-      if(!d.user||!d.nama)return msg('Username dan Nama wajib diisi');
-      if(d.nik.replace(/\D/g,'').length!==16)return msg('NIK Pemilih wajib 16 digit');
-      if(N(d.umur)<17)return msg('Usia pemilih minimal 17 tahun');
-      if((K.db.users||[]).some(r=>S(r[0],1)===S(d.user,1)||S(cv(r,'users','nik'),1)===S(d.nik,1)))return msg('Username atau NIK sudah terdaftar!');
+      if(!d.user||!d.nama)return msg('Nama Pengguna & Nama wajib diisi');
+      if(d.nik.replace(/\D/g,'').length!==16)return msg('NIK wajib 16 digit');
+      if(N(d.umur)<17)return msg('Minimal 17 tahun');
+      if((K.db.users||[]).some(r=>S(r[0],1)===S(d.user,1)||S(cv(r,'users','nik'),1)===S(d.nik,1)))return msg('Nama Pengguna / NIK sudah terdaftar');
       d.role='pemilih';
       const row=COLS.users.map(c=>d[c]||(c==='tps'?'TPS-01':c==='status_pilih'?'belum':''));
       (K.db.users=K.db.users||[]).push(row);save(row,'users',2);K.u=L.u=row[0];regMode=0;persist();
-      msg('Pendaftaran berhasil!');masukBilik(K.u);
+      msg();masukBilik(K.u);
     },
-    bypass:()=>{if(!K.db.users?.length&&!K.db.calon?.length)seed();K.u=L.u='admin';regMode=0;persist();go('dash');msg('Masuk sebagai Admin Demo')},
+    bypass:()=>{if(!K.db.users?.length&&!K.db.calon?.length)seed();K.u=L.u='admin';regMode=0;persist();go('dash')},
     back:()=>{stopScan();K.conf=K.bilikIdx=null;K.v==='menu'||K.v==='bilik'||K.v==='nota'?go('dash'):K.idx!==null?go('list'):K.v!=='dash'&&(K.slice='',go('dash'))},
-    verif:()=>{const r=K.db.users[K.idx];if(S(cv(r,'users','status_pilih'),1)==='sudah')return msg('Sudah memilih!');r[ci('users','status_pilih')]='sudah';r[ci('users','jam_hadir')]=now();r[ci('users','petugas')]=K.u;save(r,'users',1);persist();msg('Terverifikasi');render()},
-    'to-bilik':()=>{const r=K.db.users[K.idx];if(S(cv(r,'users','status_pilih'),1)==='sudah')return msg('Sudah memilih!');K.bilikIdx=K.idx;go('bilik')},
+    'to-bilik':()=>{const r=K.db.users[K.idx];if(S(cv(r,'users','status_pilih'),1)==='sudah')return msg('Sudah memilih');K.bilikIdx=K.idx;go('bilik')},
     bukti:()=>showBukti(K.db.users[K.idx]),
     dup:()=>{
       if(!(K.idx>=0)||!can('add',K.cur))return;
       const row=readForm(COLS[K.cur]);row[0]=gid();
       if(K.cur==='users'){const nk=ci('users','nik');if(nk!==-1)row[nk]=''}
       (K.db[K.cur]=K.db[K.cur]||[]).push(row);save(row,K.cur,2);persist();
-      go('form',K.db[K.cur].length-1);msg('Data diduplikasi');
+      go('form',K.db[K.cur].length-1);
     },
     cast:b=>{
       const id=b.dataset.id;if(!askConf(`v-${id}`,'',1))return;
       const ur=K.bilikIdx!==null?K.db.users?.[K.bilikIdx]:null;if(!ur)return go('dash');
       const tps=cv(ur,'users','tps')||uTps()||'TPS-01',dus=cv(ur,'users','dusun'),bt=id==='BATAL',cl=!bt?(K.db.calon||[]).find(c=>S(cv(c,'calon','idcalon')||c[0],1)===S(id,1)):null;
-      const sr=[gid('SR-'),tps,dus,bt?'BATAL':(cv(cl,'calon','idcalon')||id),bt?'0':cv(cl,'calon','nourut'),bt?'GOLPUT / TIDAK SAH':cv(cl,'calon','nama'),bt?'tidak_sah':'sah',now(),K.u,Math.random().toString(36).slice(2,10).toUpperCase()];
+      const sr=[gid('SR-'),tps,dus,bt?'BATAL':(cv(cl,'calon','idcalon')||id),bt?'0':cv(cl,'calon','nourut'),bt?'GOLPUT':cv(cl,'calon','nama'),bt?'tidak_sah':'sah',now(),K.u,Math.random().toString(36).slice(2,10).toUpperCase()];
       (K.db.suara=K.db.suara||[]).push(sr);save(sr,'suara',2);
       ur[ci('users','status_pilih')]='sudah';ur[ci('users','jam_hadir')]=now();ur[ci('users','petugas')]=K.u;save(ur,'users',1);K.bilikIdx=null;
-      persist();role()==='pemilih'?showBukti(ur):(go('dash'),msg('Suara tercatat!'));
+      persist();showBukti(ur);
     },
     save:()=>{
       const cs=COLS[K.cur],base=(K.idx>=0&&K.db[K.cur][K.idx])?K.db[K.cur][K.idx].slice():new Array(cs.length).fill('');
       const row=readForm(cs).map((v,i)=>v||base[i]||'');
-      if(!row[0])row[0]=gid();
+      if(!row[0])row[0]=K.cur==='skema'?'':gid();
+      if(K.cur==='skema'){
+        row[0]=S(row[0],1);
+        if(!/^[a-z0-9_]+$/.test(row[0]))return msg('Nama sheet wajib huruf/angka/_');
+        if(!S(row[1]))return msg('Kolom wajib diisi');
+        if(!S(row[2]))row[2]=row[1].split(',').slice(0,4).join(',');
+      }
       const err=validRow(row,K.cur);if(err)return msg(err);
       if((K.db[K.cur]||[]).some((r,i)=>i!==K.idx&&S(r[0],1)===S(row[0],1)))return msg('ID sudah terdaftar');
-      if(K.cur==='users'){const nk=cv(row,'users','nik');if(nk&&(K.db.users||[]).some((r,i)=>i!==K.idx&&S(cv(r,'users','nik'),1)===S(nk,1)))return msg('NIK sudah terdaftar!')}
+      if(K.cur==='users'){const nk=cv(row,'users','nik');if(nk&&(K.db.users||[]).some((r,i)=>i!==K.idx&&S(cv(r,'users','nik'),1)===S(nk,1)))return msg('NIK sudah terdaftar')}
       K.idx===-1?(K.db[K.cur].push(row),save(row,K.cur,2)):(K.db[K.cur][K.idx]=row,save(row,K.cur,1));
-      persist();go('list');msg('Data tersimpan');
+      persist();go('list');
     },
-    del:()=>{if(!askConf('del','Klik Hapus sekali lagi'))return;delRow(K.cur,K.db[K.cur][K.idx]);persist();go('list')},
-    reset:()=>{if(!askConf('reset','Klik Reset DB sekali lagi'))return;stopScan();idb('kv','readwrite',s=>s.clear());idb('mut','readwrite',s=>s.clear());SHS.forEach(s=>K.db[s]=[]);L.vs='[]';persist();render()},
+    del:()=>{if(!askConf('del','Konfirmasi hapus?'))return;delRow(K.cur,K.db[K.cur][K.idx]);persist();go('list')},
+    reset:()=>{if(!askConf('reset','Konfirmasi atur ulang DB?'))return;stopScan();idb('kv','readwrite',s=>s.clear());idb('mut','readwrite',s=>s.clear());SHS.forEach(s=>K.db[s]=[]);L.vs='[]';persist();render()},
     's-bulk':()=>{const n=COLS[K.cur].length;QA('[data-idx]',D.ls).forEach(d=>{const i=+d.dataset.idx;if(K.db[K.cur][i]){const p=d.textContent.split('|').map(x=>S(x));while(p.length<n)p.push('');K.db[K.cur][i]=p.slice(0,n);save(K.db[K.cur][i],K.cur,1)}});persist();go('list')},
     'cetak-ba':()=>{
       const ds=desa(),st=stats(),W2=32,pad=s=>{const t=S(s).slice(0,W2),l=(W2-t.length)>>1;return' '.repeat(l)+t},lr=(l,r)=>l+' '.repeat(Math.max(1,W2-l.length-String(r).length))+r;
@@ -427,8 +489,8 @@
     },
     rawbt:()=>{if(K.raw){const u=encodeURIComponent(K.raw+'\r\n\r\n\r\n');location.href=/Android/i.test(navigator.userAgent)?`intent:${u}#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;`:`rawbt:${u}`}},
     jpg:()=>{if(!K.raw)return;const ls=K.raw.split('\n'),c=document.createElement('canvas'),x=c.getContext('2d');x.font='13px monospace';c.width=Math.ceil(Math.max(280,...ls.map(l=>x.measureText(l).width)))+16;c.height=ls.length*18+16;x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';x.font='13px monospace';x.textBaseline='top';ls.forEach((l,i)=>x.fillText(l,8,i*18+8));c.toBlob(b=>b&&dl(b,`pilkades_${Date.now()}.png`,'image/png'))},
-    gps:()=>{const t=Q('[data-col="lokasi"],[data-col="koordinat"]',D.fb);navigator.geolocation?.getCurrentPosition(p=>{if(t)t.value=`${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`},()=>msg('Gagal GPS'),{enableHighAccuracy:1,timeout:5e3})},
-    sh:e=>{K.cur=e.value;K.grid=K.cur==='calon'?1:0;K.page=1;K.slice='';go('list')},
+    gps:()=>{const t=Q('[data-col="lokasi"],[data-col="koordinat"]',D.fb);navigator.geolocation?.getCurrentPosition(p=>{if(t)t.value=`${p.coords.latitude.toFixed(6)},${p.coords.longitude.toFixed(6)}`},()=>msg('Gagal lokasi'),{enableHighAccuracy:1,timeout:5e3})},
+    sh:e=>{K.cur=e.value;K.grid=K.cur==='calon'?1:0;K.page=1;K.slice='';K.pickBilik=0;go('list')},
     st:e=>{K.sort=+e.value||0;K.page=1;render()},
     enum:e=>{const o=e.selectedOptions[0],a=e.value;e.value='';if(a)act[a]?.(o)},
     act:e=>{
@@ -440,25 +502,35 @@
       else if(a==='demo')act.demo();
       else if(a==='clear'){
         const idxs=matched();
-        if(!idxs.length)return msg('Tidak ada data yang cocok dengan filter');
-        if(!askConf('clear',`Hapus ${idxs.length} baris hasil filter pada ${K.cur}? Pilih aksi -> hapus hasil filter lagi.`))return;
+        if(!idxs.length)return msg('Data kosong');
+        if(!askConf('clear',`Hapus ${idxs.length} baris?`))return;
         const targets=idxs.map(i=>K.db[K.cur]?.[i]).filter(Boolean);
         targets.forEach(r=>delRow(K.cur,r));
-        K.conf=null;persist();render();msg(`${targets.length} baris hasil filter dihapus`);
+        K.conf=null;persist();render();
       }
     }
   };
 
   const _dbSig=d=>{if(!d)return'';let s='';for(const k in d){const r=d[k];let h=r?.length||0;if(r)for(let i=0;i<r.length;i++){const row=r[i];if(!row||typeof row!=='object'){h=(h*31+String(row).length)|0;continue}let v='';for(let j=0;j<row.length;j++)v+=String(row[j]??'')+'\x1f';h=(h*31+v.length+(v.charCodeAt(0)||0)+(v.charCodeAt(v.length>>1)||0)+(v.charCodeAt(v.length-1)||0))|0}s+=`${k}:${h}|`}return s};
   const _syncAc=inp=>{const pair=_ac.get(_k),len=inp.value.trim().length,mode=len===0?1:len>=3?2:0;if(!pair||_full===mode)return;if(mode===0)(_dl.textContent='',_full=0);else if(mode===1)(_dl.innerHTML=pair[0],_full=1);else if(_full===1&&pair[1])(_dl.insertAdjacentHTML('beforeend',pair[1]),_full=2);else(_dl.innerHTML=pair[0]+pair[1],_full=2)};
-  if(!globalThis._acBound){globalThis._acBound=1;addEventListener('focusin',({target:inp})=>{if(inp?.tagName!=='INPUT')return;const col=inp.dataset.col||inp.name,src=inp.dataset.ac?.trim()||'',sh=K?.cur||'',isNum=inp.type==='number',key=`${isNum?'n:':''}${src?`s:${src}`:`c:${sh}:${col}`}`;if(!K?.db||!K?.u||regMode||inp.readOnly||inp.disabled||!/^(|text|search|tel|url|email|number)$/.test(inp.type)||(!col&&!src)||(!src&&(!sh||PIC_RE.test(col))))return inp.removeAttribute('list');const sig=_dbSig(K.db);if(_sig!==sig)(_sig=sig,clearAcCache());_dl||=document.body.appendChild(Object.assign(document.createElement('datalist'),{id:'_ac'}));if(inp.getAttribute('list')!=='_ac')inp.setAttribute('list','_ac');if(!_ac.has(key)){const freq=new Map(),dbKeys=Object.keys(K.db),p=src.indexOf(':'),a=p<0?'':src.slice(0,p),r=(p<0?src:src.slice(p+1))||'0',idx0=src?-1:ci(sh,col),tSh=idx0>=0?(resolveRef(col)||sh):sh,tCol=src?(/^\d+$/.test(r)?+r:r):(idx0>=0&&tSh===sh?idx0:col);for(const sSh of(src?(!a||a==='*'?dbKeys:[a]):[tSh])){const realSh=K.db[sSh]?sSh:dbKeys.find(k=>k.toLowerCase()===sSh.toLowerCase()),rows=realSh&&K.db[realSh],idx=realSh?(typeof tCol==='number'?tCol:ci(realSh,tCol)):-1;if(rows?.length&&idx>=0)for(const row of rows){const s=String(row?.[idx]??'').trim();if(s&&(!isNum||Number.isFinite(+s))){const low=s.toLowerCase(),h=freq.get(low);h?h[1]++:freq.set(low,[s,1])}}}const opts=[...freq.values()].sort((a,b)=>(b[1]-a[1])||(a[0]>b[0])||-1).map(([v])=>`<option value="${esc(v)}">`);_ac.set(key,[opts.slice(0,7).join(''),opts.slice(7).join('')])}if(_k!==key)(_k=key,_full=-1);_syncAc(inp)});addEventListener('input',({target:inp})=>{if(inp?.tagName==='INPUT'&&inp.getAttribute('list')==='_ac'&&_k)_syncAc(inp)})}
+  if(!globalThis._acBound){globalThis._acBound=1;addEventListener('focusin',({target:inp})=>{if(inp?.tagName!=='INPUT')return;const col=inp.dataset.col||inp.name,src=inp.dataset.ac?.trim()||'',sh=K?.cur||'',isNum=inp.type==='number',key=`${isNum?'n:':''}${src?`s:${src}`:`c:${sh}:${col}`}`;if(!D.fb.contains(inp)||!K?.db||(!src&&(K?.idx===null||!K?.u||regMode))||inp.readOnly||inp.disabled||!/^(|text|search|tel|url|email|number)$/.test(inp.type)||(!col&&!src)||(!src&&(!sh||PIC_RE.test(col))))return inp.removeAttribute('list');const sig=_dbSig(K.db);if(_sig!==sig)(_sig=sig,clearAcCache());_dl||=document.body.appendChild(Object.assign(document.createElement('datalist'),{id:'_ac'}));if(inp.getAttribute('list')!=='_ac')inp.setAttribute('list','_ac');if(!_ac.has(key)){const freq=new Map(),dbKeys=Object.keys(K.db),p=src.indexOf(':'),a=p<0?'':src.slice(0,p),r=(p<0?src:src.slice(p+1))||'0',idx0=src?-1:ci(sh,col),tSh=idx0>=0?(resolveRef(col)||sh):sh,tCol=src?(/^\d+$/.test(r)?+r:r):(idx0>=0&&tSh===sh?idx0:col);for(const sSh of(src?(!a||a==='*'?dbKeys:[a]):[tSh])){const realSh=K.db[sSh]?sSh:dbKeys.find(k=>k.toLowerCase()===sSh.toLowerCase()),rows=realSh&&K.db[realSh],idx=realSh?(typeof tCol==='number'?tCol:ci(realSh,tCol)):-1;if(rows?.length&&idx>=0)for(const row of rows){const s=String(row?.[idx]??'').trim();if(s&&(!isNum||Number.isFinite(+s))){const low=s.toLowerCase(),h=freq.get(low);h?h[1]++:freq.set(low,[s,1])}}}const opts=[...freq.values()].sort((a,b)=>(b[1]-a[1])||(a[0]>b[0])||-1).map(([v])=>`<option value="${esc(v)}">`);_ac.set(key,[opts.slice(0,7).join(''),opts.slice(7).join('')])}if(_k!==key)(_k=key,_full=-1);_syncAc(inp)});addEventListener('input',({target:inp})=>{if(inp?.tagName==='INPUT'&&inp.getAttribute('list')==='_ac'&&D.fb.contains(inp)&&_k)_syncAc(inp)})}
 
   if(!globalThis._uiBound){
     globalThis._uiBound=1;
     document.addEventListener('click',e=>{
       const b=e.target.closest('[data-a]');
       if(b&&b.tagName!=='SELECT'){const a=b.dataset.a;if(!['del','act','reset'].includes(a)&&!a.startsWith('cast')&&K.conf){K.conf=null;msg()}return act[a]?.(b)}
-      const r=e.target.closest('#list>[data-idx]');if(r&&K.v==='list'&&K.idx===null)go('form',+r.dataset.idx);
+      const r=e.target.closest('#list>[data-idx]');
+      if(r&&K.v==='list'&&K.idx===null){
+        const idx=+r.dataset.idx;
+        if(K.pickBilik&&K.cur==='users'){
+          const ur=K.db.users?.[idx];
+          if(S(cv(ur,'users','role')||'pemilih',1)!=='pemilih')return msg('Bukan pemilih');
+          if(S(cv(ur,'users','status_pilih'),1)==='sudah')return showBukti(ur);
+          K.bilikIdx=idx;K.pickBilik=0;return go('bilik');
+        }
+        go('form',idx);
+      }
     });
     document.addEventListener('input',e=>{
       const t=e.target;
@@ -472,7 +544,7 @@
       const f=t.files?.[0];if(!f)return;
       const rd=new FileReader();
       if(t===D.fc){rd.onload=ev=>{const im=new Image();im.onload=()=>{const s=im.width>480?480/im.width:1,c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);const ti=QA('[data-col]').find(i=>PIC_RE.test(i.dataset.col));if(ti){ti.value=c.toDataURL('image/jpeg',.65);hint(ti)}};im.src=ev.target.result};rd.readAsDataURL(f)}
-      else if(t===D.fi){rd.onload=ev=>{const ls=ev.target.result.split(/\r?\n/).filter(Boolean);if(!ls.length)return;const sp=ls[0].includes('\t')?'\t':ls[0].includes(';')?';':',',cs=COLS[K.cur],st=ls[0].split(sp).map(x=>S(x,1)).every(h=>cs.includes(h))?1:0;for(let i=st;i<ls.length;i++){const p=ls[i].split(sp).map(x=>S(x)),r=new Array(cs.length).fill('');for(let j=0;j<Math.min(p.length,cs.length);j++)r[j]=p[j];if(!r[0])r[0]=gid();(K.db[K.cur]=K.db[K.cur]||[]).push(r);save(r,K.cur,2)}persist();render();msg(`Impor ${ls.length-st} baris`)};rd.readAsText(f)}
+      else if(t===D.fi){rd.onload=ev=>{const ls=ev.target.result.split(/\r?\n/).filter(Boolean);if(!ls.length)return;const sp=ls[0].includes('\t')?'\t':ls[0].includes(';')?';':',',cs=COLS[K.cur],st=ls[0].split(sp).map(x=>S(x,1)).every(h=>cs.includes(h))?1:0;for(let i=st;i<ls.length;i++){const p=ls[i].split(sp).map(x=>S(x)),r=new Array(cs.length).fill('');for(let j=0;j<Math.min(p.length,cs.length);j++)r[j]=p[j];if(!r[0])r[0]=gid();(K.db[K.cur]=K.db[K.cur]||[]).push(r);save(r,K.cur,2)}persist();render()};rd.readAsText(f)}
       t.value='';
     });
     D.bn.addEventListener('close',()=>{if(!closingNota&&K.v==='nota')act.back()});
@@ -486,7 +558,13 @@
     try{const d=JSON.parse(L.sp_st||'null');if(d){if(d.cur&&SHS.includes(d.cur))K.cur=d.cur;if(d.u)K.u=L.u=d.u;if(d.df)Object.assign(K.df,d.df);K.grid=d.grid?1:0}}catch{}
     const rq=indexedDB.open('pilkades_db',1);
     rq.onupgradeneeded=e=>{const d=e.target.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('mut'))d.createObjectStore('mut',{keyPath:'i'})};
-    rq.onsuccess=async e=>{db=e.target.result;const m=await idb('kv','readonly',s=>s.get('mat'));if(m)Object.assign(K.db,m);K.u&&role()==='pemilih'?masukBilik(K.u):render();syn(1)};
+    rq.onsuccess=async e=>{
+      db=e.target.result;const m=await idb('kv','readonly',s=>s.get('mat'));
+      if(m)Object.assign(K.db,m);
+      if(!K.db.skema?.length){K.db.skema=seedSkemaRows();K.db.skema.forEach(r=>save(r,'skema',2))}
+      applySchema();
+      K.u&&role()==='pemilih'?masukBilik(K.u):render();syn(0);
+    };
     rq.onerror=()=>render();
   })();
   </script>
