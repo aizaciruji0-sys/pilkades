@@ -128,7 +128,7 @@ export const seed=()=>{
       ['warga1','123','pemilih','3601010101900001','3601010101001','Agus Salim','L','1990-01-01','Dusun Krajan','001/001','TPS-01','Tidak','belum','','',''],
       ['warga2','123','pemilih','3601010202920002','3601010101002','Rina Marlina','P','1992-02-02','Dusun Krajan','002/001','TPS-01','Tidak','belum','','',''],
       ['warga3','123','pemilih','3601010303650003','3601010101003','Mbah Karto','L','1965-03-03','Dusun Krajan','003/001','TPS-01','Lansia','sudah','08:15:00','admin',''],
-      ['warga4','123','pemilih','3601010505880005','3601010201001','Dedi Supriyadi','L','1988-05-05','Dusun Mekar','001/003','TPS-02','Tidak','sudah','08:45:00','admin','']
+      ['warga4','123','pemilih','3601010505880005','36010201001','Dedi Supriyadi','L','1988-05-05','Dusun Mekar','001/003','TPS-02','Tidak','sudah','08:45:00','admin','']
     ],
     suara:[['SR001','TPS-01','Dusun Krajan','CL01','1','H. Hendra Wijaya, S.Sos','sah','08:16:00','admin','HSH01'],['SR002','TPS-02','Dusun Mekar','CL02','2','Hj. Ratna Kumala Sari, M.Pd','sah','08:46:00','admin','HSH02']],
     saksi:[['SK01','Ujang Hermawan','3601011212900001','081311112222','CL01','TPS-01','MND-01','hadir','']],

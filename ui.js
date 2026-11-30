@@ -201,7 +201,7 @@ export function render(){
     const ur=K.bilikIdx!==null?K.db.users?.[K.bilikIdx]:null;if(!ur)return go('dash');
     const tps=cv(ur,'users','tps')||uTps()||'TPS-01',calon=(K.db.calon||[]).filter(c=>S(cv(c,'calon','status'),1)!=='gugur').sort((a,b)=>N(cv(a,'calon','nourut'))-N(cv(b,'calon','nourut')));
     D.bb.innerHTML=`<div><h3>BILIK SUARA — ${esc(tps)}</h3><b>${esc(cv(ur,'users','nama')||ur[0])} (${esc(cv(ur,'users','nik')||'-')})</b></div>`+
-      calon.map((c,i)=>{const id=cv(c,'calon','idcalon')||c[0],no=cv(c,'calon','nourut')||(i+1),nm=cv(c,'calon','nama'),pg=cv(c,'calon','panggilan'),ft=IMG_RE.test(cv(c,'calon','foto'))?cv(c,'calon','foto'):'';return`<div><h4>NO. ${esc(no)}</h4>${ft?`<img src="${esc(ft)}" width="140" onerror="this.remove()"><br>`:''}<b>${esc(nm)}</b>${pg?` <small>(${esc(pg)})</small>`:''}<br><button data-a="cast" data-id="${esc(id)}">${K.conf===`v-${id}`?'KONFIRMASI':`COBLOS ${esc(no)}`}</button></div>`}).join('')+
+      calon.map((c,i)=>{const id=cv(c,'calon','idcalon')||c[0],no=cv(c,'calon','nourut')||(i+1),nm=cv(c,'calon','nama'),pg=cv(c,'calon','panggilan'),ft=IMG_RE.test(cv(c,'calon','foto'))?cv(c,'calon','foto'):'';return`<div><h4>NO. ${esc(no)}</h4>${ft?`<img src="${esc(ft)}" width="140" onerror="this.remove()"><br>`:''}<b>${nm}</b>${pg?` <small>(${esc(pg)})</small>`:''}<br><button data-a="cast" data-id="${esc(id)}">${K.conf===`v-${id}`?'KONFIRMASI':`COBLOS ${esc(no)}`}</button></div>`}).join('')+
       `<div><h4>GOLPUT</h4><button data-a="cast" data-id="BATAL">${K.conf==='v-BATAL'?'KONFIRMASI':'GOLPUT'}</button></div>`;
     role()!=='pemilih'?addBtn('back','< Kembali'):addBtn('logout','Keluar');
     if(K.conf?.startsWith('v-'))addBtn('cancel-vote','Batal');
