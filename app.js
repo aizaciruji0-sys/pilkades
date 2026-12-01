@@ -276,7 +276,7 @@ function render(){
       const isCol=tp==='color';
       const attrs={placeholder:col,dataset:{col}};
       if(!lg&&tp&&/^(text|number|date|tel|url|email|time|datetime-local|color)$/.test(tp))attrs.type=tp;
-      if(!lg)attrs.value=isCol&&!/^#[0-9a-f]{6}$/i.test(v)?'#2563eb':String(v);
+      if(!lg)attrs.value=isCol&&!/^#[0-9a-f]{6}$/i.test(v)?'#000000':String(v);
       if(!isCol&&dlMap[col])attrs.dataset.ac=dlMap[col];
       D.fb.appendChild(inpBox(lg?'textarea':'input',attrs,lg?String(v):''));
     });
@@ -383,9 +383,6 @@ const act={
       if(!/^[a-z0-9_]+$/.test(row[0]))return msg('Nama sheet wajib huruf/angka/_');
       if(!S(row[1]))return msg('Kolom wajib diisi');
       if(!S(row[2]))row[2]=row[1].split(',').slice(0,4).join(',');
-    }
-    if(K.cur==='thema'&&S(cv(row,'thema','nama'),1).includes('void')){
-      ['primary','bg','surface','text'].forEach(k=>{const j=ci('thema',k);if(j!==-1)row[j]=''});
     }
     const err=validRow(row,K.cur);if(err)return msg(err);
     if((K.db[K.cur]||[]).some((r,i)=>i!==K.idx&&S(r[0],1)===S(row[0],1)))return msg('ID sudah terdaftar');
@@ -514,7 +511,7 @@ if(!globalThis._uiBound){
 
 (() => {
   if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js?v=v6').catch(()=>{});
-  try{const st=JSON.parse(L.sp_thema||'null');st?paintThema(st):paintThema({void:1,mode:L.theme==='dark'?'dark':'light'})}catch{paintThema({void:1,mode:'light'})}
+  paintThema(L.theme==='dark'?'dark':'light');
   try{const d=JSON.parse(L.sp_st||'null');if(d){if(d.cur&&SHS.includes(d.cur))K.cur=d.cur;if(d.u)K.u=L.u=d.u;if(d.df)Object.assign(K.df,d.df);K.grid=d.grid?1:0}}catch{}
   document.querySelectorAll('button').forEach(b=>_btnRo.observe(b));
   _btnMo.observe(document.body,{childList:true,subtree:true});
