@@ -1,20 +1,29 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https:; media-src 'self' blob:; manifest-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Permissions-Policy" content="camera=(self), geolocation=(self), bluetooth=(self), microphone=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="no-referrer">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <title>SIPILKADES</title>
   <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22SIPILKADES%22%2C%22short_name%22%3A%22PILKADES%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%7D">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=v6">
+  <script src="./db.js?v=v6" defer></script>
+  <script src="./ble.js?v=v6" defer></script>
+  <script src="./app.js?v=v6" defer></script>
 </head>
 <body>
-  <header id="h"><button data-a="menu">≡</button><input type="search" id="q" placeholder="Cari..."><button data-a="refresh">↻</button><button data-a="scan" aria-label="Pindai">⌕</button><button data-a="add" aria-label="Tambah">+</button></header>
+  <header id="h"><button type="button" data-a="menu" aria-label="Menu">≡</button><input type="search" id="q" placeholder="Cari..." autocomplete="off" spellcheck="false" maxlength="120"><button type="button" data-a="refresh" aria-label="Sinkronisasi">↻</button><button type="button" data-a="scan" aria-label="Pindai">⌕</button><button type="button" data-a="add" aria-label="Tambah">+</button></header>
   <mark id="msg" data-a="closemsg" hidden></mark>
-  <div id="sb" hidden><video id="sv" autoplay playsinline muted></video><button data-a="stop-scan">Tutup</button></div>
+  <div id="sb" hidden><video id="sv" autoplay playsinline muted></video><button type="button" data-a="stop-scan">Tutup</button></div>
   <main>
     <div id="tools">
-      <select id="sh-sel" data-a="sh"></select><select id="st-sel" data-a="st"></select><button data-a="dir">^</button><button data-a="grid">#</button>
-      <select id="act-sel" data-a="act"><option value="" disabled selected>Aksi</option><option value="edit">Ubah Massal</option><option value="tsv">Ekspor TSV</option><option value="imp">Impor TSV/CSV</option><option value="demo">Data Simulasi</option><option value="clear">Hapus Filter</option></select>
+      <select id="sh-sel" data-a="sh" aria-label="Tabel"></select><select id="st-sel" data-a="st" aria-label="Urutkan"></select><button type="button" data-a="dir">^</button><button type="button" data-a="grid">#</button>
+      <select id="act-sel" data-a="act" aria-label="Aksi"><option value="" disabled selected>Aksi</option><option value="edit">Ubah Massal</option><option value="tsv">Ekspor TSV</option><option value="imp">Impor TSV/CSV</option><option value="demo">Data Simulasi</option><option value="clear">Hapus Filter</option></select>
     </div>
     <div id="box-form"></div><div id="box-dash"></div><div id="bb" hidden></div>
     <dialog id="box-nota"><pre id="tape"></pre><nav id="bn-ft"></nav></dialog>
@@ -22,6 +31,5 @@
   </main>
   <footer id="ft"></footer>
   <input id="fc" type="file" accept="image/*" hidden><input id="fi" type="file" accept=".tsv,.txt,.csv" hidden>
-  <script type="module" src="./app.js"></script>
 </body>
 </html>
